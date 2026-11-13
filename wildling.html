@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#081715">
+  <meta name="description" content="The WILDLING development log from KáraKÖG: follow the design of an open-world robot survival and ecological stewardship game built with Unreal Engine.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="WILDLING · Development Log | Má Bit">
+  <meta property="og:description" content="A lost robot. A living forest. One winter to prepare for. Follow the development of WILDLING, an original robot survival and ecosystem-building game.">
+  <title>WILDLING · Development Log | Má Bit</title>
+  <style>
+    :root{
+      color-scheme:dark;
+      --bg:#081513;--bg2:#0d211e;--panel:#112822;--panel-hi:#17352c;
+      --text:#eef5ea;--muted:#abc4b6;--dim:#819f91;--mint:#abf1c4;
+      --teal:#79cfb9;--gold:#e7c58a;--blue:#9ebdec;--line:#75998937;
+      --shadow:0 25px 80px #020b0866;--radius:20px;
+    }
+    *,*::before,*::after{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:96px}
+    body{margin:0;min-width:320px;color:var(--text);font:16px/1.62 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);overflow-x:hidden}
+    body::before{content:"";position:absolute;inset:0 0 auto;z-index:-1;min-height:1100px;pointer-events:none;background:radial-gradient(ellipse at 76% 8%,#285d4780,transparent 43%),radial-gradient(ellipse at 0% 38%,#1b38416b,transparent 40%)}
+    ::selection{background:#aadac5;color:#0a1c15}
+    [hidden]{display:none!important}
+    a{color:var(--mint);text-underline-offset:4px}
+    a:hover{color:#fff}
+    button,input{font:inherit}
+    button{cursor:pointer}
+    a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+    .skip{position:absolute;top:-100px;left:16px;background:#fff;color:#111;padding:10px 15px;z-index:40}
+    .skip:focus{top:10px}
+    .wrap{width:min(1210px,calc(100% - 44px));margin-inline:auto}
+    .eyebrow,.mono,.tiny,.tag{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace}
+    .eyebrow{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mint);font-weight:750}
+    .tiny{font-size:.7rem;letter-spacing:.075em;color:var(--dim);text-transform:uppercase}
+    .muted{color:var(--muted)}
+    .topbar{position:sticky;top:0;z-index:20;border-bottom:1px solid #d3f4dc17;background:#081712e9;backdrop-filter:blur(19px)}
+    .nav{min-height:72px;display:flex;align-items:center;gap:18px;justify-content:space-between}
+    .brand{display:flex;align-items:center;gap:12px;flex:0 0 auto;text-decoration:none;color:var(--text)}
+    .brand-symbol{width:37px;height:37px;border-radius:12px;display:grid;place-items:center;border:1px solid #a7efc478;color:var(--mint);background:linear-gradient(145deg,#21493e,#122924);font-weight:850;font-size:1.03rem;letter-spacing:-.12em}
+    .brand strong{font-size:.92rem;letter-spacing:.07em;line-height:1;display:block}
+    .brand small{font-size:.66rem;letter-spacing:.14em;color:var(--muted);text-transform:uppercase}
+    .navlinks{display:flex;gap:24px;align-items:center;font-size:.81rem}
+    .navlinks a{color:#c5d7ca;text-decoration:none;white-space:nowrap}
+    .navlinks a:hover{color:var(--mint)}
+    .nav-cta{border:1px solid #a8edc25c;border-radius:999px;padding:9px 15px!important;color:var(--mint)!important}
+    .hero{padding:79px 0 57px;display:grid;grid-template-columns:1.02fr .98fr;align-items:center;gap:40px}
+    .status-line{display:flex;gap:13px;align-items:center;flex-wrap:wrap;margin-bottom:20px}
+    .pulse{display:inline-flex;gap:9px;align-items:center;color:var(--mint);font-size:.71rem;letter-spacing:.105em;text-transform:uppercase;font-weight:750;border:1px solid #9fe6c252;border-radius:99px;padding:8px 12px;background:#173e2b80}
+    .pulse::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mint);box-shadow:0 0 13px #a8edc287}
+    .hero h1{font-size:clamp(4rem,8vw,8rem);font-weight:850;line-height:.93;letter-spacing:-.085em;margin:8px 0 25px}
+    .hero h1 span{background:linear-gradient(95deg,#f3ffe9 15%,#b6f3bd 63%,#7ccfbf);color:transparent;background-clip:text;-webkit-background-clip:text}
+    .hero .headline{font-size:clamp(1.4rem,2.6vw,2.25rem);line-height:1.18;letter-spacing:-.033em;font-weight:650;max-width:620px;margin:0 0 17px}
+    .hero .intro{font-size:1rem;color:var(--muted);max-width:560px;margin:0 0 24px}
+    .btns{display:flex;flex-wrap:wrap;gap:10px}
+    .btn{border:1px solid transparent;border-radius:12px;min-height:46px;display:inline-flex;gap:9px;align-items:center;justify-content:center;text-decoration:none;padding:11px 17px;font-size:.86rem;font-weight:750;transition:transform .18s,background .18s,border-color .18s}
+    .btn:hover{transform:translateY(-2px)}
+    .btn.primary{background:var(--mint);color:#11261b}
+    .btn.primary:hover{background:#d0ffd9;color:#11261b}
+    .btn.secondary{background:#17312b;color:#e4f1e8;border-color:#91bd9c55}
+    .btn.secondary:hover{background:#20443b;color:#fff}
+    .hero-foot{margin-top:24px;display:flex;gap:15px;flex-wrap:wrap;font-size:.74rem;color:var(--dim)}
+    .hero-foot span+span::before{content:"/";margin-right:15px;color:#5a8573}
+    .hero-art{position:relative;min-height:520px;border:1px solid #b7e5c13e;border-radius:25px;overflow:hidden;background:linear-gradient(180deg,#182f35,#244e43 55%,#0e231d);box-shadow:var(--shadow)}
+    .hero-art svg{position:absolute;width:100%;height:100%;inset:0;display:block}
+    .art-label{position:absolute;top:20px;left:21px;z-index:2;color:#e8f8e5;font-size:.66rem;letter-spacing:.17em;background:#091a17a9;border:1px solid #d4f0dc26;border-radius:30px;padding:9px 12px}
+    .art-coordinate{position:absolute;bottom:17px;left:21px;z-index:2;font-size:.66rem;color:#dcf5e9;letter-spacing:.1em;text-shadow:0 1px 10px #000}
+    .art-right{position:absolute;bottom:17px;right:20px;z-index:2;font-size:.68rem;color:#e6ecb9;text-shadow:0 1px 10px #000}
+    .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:40px}
+    .stat{border:1px solid var(--line);border-radius:14px;background:#132a238a;padding:19px 20px;min-height:111px}
+    .stat .label{font-size:.71rem;color:var(--dim);text-transform:uppercase;letter-spacing:.09em}
+    .stat strong{font-size:1.12rem;display:block;line-height:1.3;margin:10px 0 0;letter-spacing:-.025em}
+    .stat .detail{color:var(--muted);font-size:.73rem;margin:5px 0 0}
+    section.content-section{padding:74px 0 16px}
+    .section-header{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:29px}
+    h2{font-size:clamp(2rem,4.4vw,3.5rem);line-height:1.06;letter-spacing:-.052em;margin:9px 0 0;font-weight:730}
+    .section-header .aside{color:var(--muted);max-width:370px;font-size:.89rem;margin:0}
+    h3{line-height:1.25;letter-spacing:-.02em;margin:0 0 11px}
+    p{margin:0 0 16px}
+    .mission{display:grid;grid-template-columns:.96fr 1.04fr;gap:13px}
+    .panel{border:1px solid var(--line);background:linear-gradient(150deg,#15312a,#0d201c);border-radius:var(--radius);padding:clamp(22px,3vw,31px)}
+    .manifesto{background:radial-gradient(ellipse at 0% 100%,#46735636,transparent 70%),linear-gradient(145deg,#193c31,#122b25)}
+    .manifesto blockquote{margin:22px 0 22px;padding:0;font-size:clamp(1.65rem,3vw,2.48rem);line-height:1.18;letter-spacing:-.04em;font-weight:550}
+    .manifesto blockquote em{color:var(--mint);font-style:normal}
+    .panel p{color:var(--muted);font-size:.9rem}
+    .loop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:22px}
+    .loop span{display:block;background:#0b241f;border:1px solid #abd8ad2c;color:#d8eedc;border-radius:10px;padding:11px 10px;text-align:center;font-size:.72rem;letter-spacing:.025em}
+    .loop span b{display:block;color:var(--mint);font-size:.64rem;letter-spacing:.13em;margin-bottom:3px}
+    .mini-heading{font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;color:var(--gold);font-weight:800;margin-bottom:17px}
+    .systems-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+    .system{padding:25px 25px 23px;border:1px solid var(--line);background:linear-gradient(150deg,#152f28bb,#0d201c);border-radius:17px;min-height:235px;display:flex;flex-direction:column}
+    .system .symbol{width:45px;height:45px;border-radius:14px;display:grid;place-items:center;margin-bottom:22px;background:#27453b;border:1px solid #a4dac151;color:var(--mint);font-size:1.32rem}
+    .system:nth-child(2) .symbol,.system:nth-child(5) .symbol{color:var(--gold);border-color:#e5c7954d}
+    .system:nth-child(3) .symbol,.system:nth-child(6) .symbol{color:var(--blue);border-color:#9fb8e951}
+    .system h3{font-size:1.12rem}
+    .system p{color:var(--muted);font-size:.83rem;line-height:1.58;margin:0}
+    .system .ref{margin-top:auto;padding-top:20px;color:var(--dim);font-size:.65rem;letter-spacing:.09em;text-transform:uppercase}
+    .learning{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+    .research-card{border:1px solid var(--line);background:#122921;border-radius:18px;padding:26px;position:relative;overflow:hidden}
+    .research-card::before{content:"";position:absolute;right:-62px;top:-88px;width:250px;height:250px;border:1px solid #a8edc21d;border-radius:50%;box-shadow:0 0 0 35px #a8edc208,0 0 0 70px #a8edc204;pointer-events:none}
+    .research-card h3{font-size:1.55rem;margin-top:18px}
+    .research-card p{color:var(--muted);font-size:.89rem;max-width:480px}
+    .research-card .subtext{color:var(--mint);font:700 .68rem ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase}
+    .research-list{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+    .research-list span{border:1px solid #abc8b139;border-radius:99px;font-size:.73rem;padding:6px 11px;background:#0b221b}
+    .science-note{border-left:2px solid var(--gold);margin-top:17px;padding:7px 0 8px 17px;font-size:.82rem;color:#d7d7be;max-width:800px}
+    .roadmap{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+    .phase{border:1px solid var(--line);border-radius:16px;padding:22px 20px 23px;background:#10241f;position:relative;min-height:255px}
+    .phase.current{border-color:#9bdfb489;background:linear-gradient(140deg,#214b35,#152f28)}
+    .phase .num{color:var(--mint);font:.74rem ui-monospace,monospace;letter-spacing:.12em}
+    .phase h3{font-size:1.14rem;margin:30px 0 8px}
+    .phase p{font-size:.81rem;color:var(--muted)}
+    .phase .phase-state{position:absolute;left:19px;bottom:18px;font-size:.7rem;color:var(--gold);text-transform:uppercase;letter-spacing:.1em}
+    .phase.current .phase-state{color:var(--mint)}
+    .next-step{margin-top:14px;display:flex;align-items:flex-start;gap:17px;padding:21px 25px;border:1px solid #a9e8c24c;background:#18392d9c;border-radius:16px}
+    .next-step .emblem{color:var(--mint);font-size:1.5rem;line-height:1}
+    .next-step strong{display:block;margin-bottom:4px}
+    .next-step p{font-size:.83rem;color:var(--muted);margin:0}
+    .log-heading{display:flex;align-items:end;justify-content:space-between;gap:20px;margin-bottom:24px}
+    .filters{display:flex;gap:7px;flex-wrap:wrap}
+    .filter{border:1px solid #75998959;color:#bbd1c3;background:#10231e;padding:8px 12px;border-radius:10px;font-size:.76rem}
+    .filter:hover{border-color:#a9efc2;color:#fff}
+    .filter[aria-pressed="true"]{background:var(--mint);border-color:var(--mint);color:#10241a;font-weight:750}
+    .entries{display:grid;gap:13px}
+    .entry{display:grid;grid-template-columns:180px 1fr;gap:23px;border:1px solid var(--line);background:linear-gradient(145deg,#142e26,#0e221e);padding:25px 28px;border-radius:18px}
+    .entry:target{border-color:var(--mint);box-shadow:0 0 0 2px #abf1c422}
+    .entry-meta{display:flex;flex-direction:column;align-items:flex-start;gap:7px}
+    .entry-date{font:.79rem ui-monospace,monospace;color:var(--mint)}
+    .tag{display:inline-flex;align-items:center;border:1px solid #789b894a;border-radius:999px;color:#c1d5c6;padding:4px 9px;font-size:.63rem;text-transform:uppercase;letter-spacing:.08em}
+    .entry h3{font-size:1.35rem;margin:0 0 10px}
+    .entry p{font-size:.88rem;color:var(--muted);margin:0 0 12px}
+    .entry ul{color:#d3e3d6;font-size:.83rem;margin:0 0 14px;padding-left:20px}
+    .entry li{margin-bottom:5px}
+    .permalink{display:inline-flex;align-items:center;gap:6px;color:var(--mint);font-size:.74rem;text-decoration:none}
+    .permalink:hover{text-decoration:underline}
+    .no-results{border:1px dashed #a1bb9d5e;border-radius:14px;padding:24px;color:var(--muted);font-size:.86rem}
+    .follow{margin:73px 0 40px;border:1px solid #92bfa35d;border-radius:22px;padding:37px;background:radial-gradient(ellipse at 88% 0%,#376c4c72,transparent 54%),linear-gradient(140deg,#183b30,#112b24);display:flex;align-items:center;gap:35px;justify-content:space-between}
+    .follow h2{font-size:clamp(2rem,4vw,3rem);margin:7px 0 11px}
+    .follow p{color:var(--muted);font-size:.9rem;max-width:690px;margin:0}
+    .follow-links{display:flex;flex-direction:column;gap:9px;min-width:190px}
+    footer{padding:26px 0 45px;border-top:1px solid var(--line);font-size:.76rem;color:var(--dim)}
+    footer .footinner{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    footer a{color:#c6e1d1}
+    .footlinks{display:flex;gap:20px;flex-wrap:wrap}
+    @media(max-width:1030px){.hero{gap:23px}.hero-art{min-height:470px}.navlinks{gap:14px}.systems-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.roadmap{grid-template-columns:repeat(2,minmax(0,1fr))}.phase{min-height:220px}}
+    @media(max-width:760px){.wrap{width:min(100% - 28px,1210px)}.nav{min-height:65px}.navlinks a[href="#systems"],.navlinks a[href="#roadmap"]{display:none}.navlinks{gap:13px}.brand small{display:none}.hero{padding:45px 0 30px;grid-template-columns:1fr;gap:30px}.hero h1{font-size:clamp(4.1rem,14vw,7rem)}.hero-art{min-height:430px}.stats{grid-template-columns:repeat(2,1fr);gap:9px}.stat{min-height:98px;padding:15px}.section-header,.log-heading{display:block}.section-header .aside{margin-top:15px}.mission,.learning{grid-template-columns:1fr}.systems-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.section-header{margin-bottom:21px}.section-header .aside{max-width:630px}.filters{margin-top:20px}.entry{grid-template-columns:1fr;gap:12px}.entry-meta{flex-direction:row;align-items:center;gap:12px}.follow{display:block;padding:27px 22px}.follow-links{flex-direction:row;flex-wrap:wrap;margin-top:23px}.follow-links .btn{flex:1}}
+    @media(max-width:480px){.navlinks a[href="#journal"]{display:none}.nav-cta{padding:7px 11px!important}.hero-art{min-height:340px}.hero .intro{font-size:.92rem}.systems-grid,.roadmap{grid-template-columns:1fr}.system{min-height:auto}.loop{grid-template-columns:repeat(2,1fr)}.research-card{padding:21px}.entry{padding:19px}.stat strong{font-size:1rem}.follow-links{flex-direction:column}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="topbar">
+    <div class="wrap nav">
+      <a class="brand" href="./index.html" aria-label="Return to Má Bit homepage">
+        <span class="brand-symbol" aria-hidden="true">KÖ</span>
+        <span><strong>Má Bit</strong><small>KáraKÖG / Game Lab</small></span>
+      </a>
+      <nav class="navlinks" aria-label="Main navigation">
+        <a href="#systems">Systems</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#journal">Dev log</a>
+        <a class="nav-cta" href="https://github.com/K-0-G/MaBit" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="wrap">
+      <div class="hero">
+        <div>
+          <div class="status-line">
+            <span class="pulse">Concept development</span>
+            <span class="eyebrow">Field archive / 001</span>
+          </div>
+          <h1><span>WILDLING.</span></h1>
+          <p class="headline">A lost robot. A living forest. One winter to prepare for.</p>
+          <p class="intro">An original open-world survival-crafting game about rediscovering knowledge, engineering with care, and helping woodland wildlife survive the cold. This is its public development journal.</p>
+          <div class="btns">
+            <a class="btn primary" href="#journal">Read the development log <span aria-hidden="true">↘</span></a>
+            <a class="btn secondary" href="#roadmap">Explore the roadmap <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="hero-foot mono"><span>UE5 / PLANNED</span><span>DESIGN v0.3</span><span>UPDATED 13 NOV 2026</span></div>
+        </div>
+        <div class="hero-art" role="img" aria-label="Original illustrated WILDLING concept: a small robot with a glowing scanner stands beside a forest stream under tall fir trees and a pale moon.">
+          <span class="art-label mono">WLD // GREENHEART // FIELD SIGNAL</span>
+          <!-- Self-contained original SVG illustration; no external image or font dependencies. -->
+          <svg viewBox="0 0 600 650" preserveAspectRatio="xMidYMid slice" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#112736"/><stop offset=".52" stop-color="#315d55"/><stop offset="1" stop-color="#77927a"/></linearGradient>
+              <linearGradient id="water" x1="0" y1="0" x2="1" y2=".5"><stop stop-color="#8bd9ca" stop-opacity=".86"/><stop offset=".52" stop-color="#366e6e"/><stop offset="1" stop-color="#113c43"/></linearGradient>
+              <linearGradient id="body" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d7e5cf"/><stop offset=".45" stop-color="#8caaa2"/><stop offset="1" stop-color="#36565a"/></linearGradient>
+              <radialGradient id="moonGlow"><stop stop-color="#e8f4d9" stop-opacity=".42"/><stop offset="1" stop-color="#d4eed3" stop-opacity="0"/></radialGradient>
+              <radialGradient id="scannerGlow"><stop stop-color="#aafad4" stop-opacity=".5"/><stop offset="1" stop-color="#aafad4" stop-opacity="0"/></radialGradient>
+              <pattern id="grain" width="13" height="13" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r=".6" fill="#dcf5e3" opacity=".14"/></pattern>
+            </defs>
+            <rect width="600" height="650" fill="url(#sky)"/>
+            <circle cx="432" cy="151" r="157" fill="url(#moonGlow)"/><circle cx="432" cy="151" r="47" fill="#dfecce" opacity=".84"/>
+            <path d="M0 333 87 255 156 302 252 211 352 293 439 232 530 306 600 239V650H0Z" fill="#183e42" opacity=".66"/>
+            <path d="M0 384 88 319 162 344 247 288 340 348 442 307 522 354 600 317V650H0Z" fill="#163933" opacity=".87"/>
+            <g fill="#13332e" opacity=".92">
+              <path d="m15 365 41-130 42 130H81l35 66H0l34-66z"/><path d="m98 380 32-108 33 108h-16l24 60H85l23-60z"/>
+              <path d="m515 368 47-163 48 163h-20l34 92H478l33-92z"/><path d="m444 370 33-105 34 105h-12l24 66H423l23-66z"/>
+            </g>
+            <path d="M0 424Q95 399 169 437t145 0q75-46 150-7t136-5v225H0z" fill="#193e33"/>
+            <path d="M415 416C327 454 378 496 306 520c-82 26-114 51-181 130h375c-13-91-61-114-88-146-26-31-22-61 3-88Z" fill="url(#water)"/>
+            <path d="M424 433c-33 25-31 56-71 73-67 26-115 60-136 124" fill="none" stroke="#c6f0de" stroke-width="3" opacity=".45"/>
+            <path d="M465 475c-24 21-24 46-9 63 21 24 41 48 38 90" fill="none" stroke="#b8e7d6" stroke-width="2" opacity=".31"/>
+            <g fill="#0b2c26">
+              <path d="m0 494 20-91 20 91h-9l19 52H0z"/><path d="m49 464 27-124 26 124H89l21 71H35l24-71z"/><path d="m538 479 33-137 30 137h-13l28 75h-92l28-75z"/>
+              <path d="M0 591q104-43 196-2l-31 61H0z"/><path d="M484 577q60-21 116 12v61H476z"/>
+            </g>
+            <g opacity=".83" fill="#396b48">
+              <ellipse cx="100" cy="562" rx="67" ry="22"/><ellipse cx="525" cy="554" rx="57" ry="19"/><ellipse cx="218" cy="614" rx="59" ry="16"/>
+            </g>
+            <!-- Recovered robot, deliberately original design -->
+            <g transform="translate(172 325)">
+              <ellipse cx="117" cy="211" rx="83" ry="21" fill="#041b17" opacity=".65"/>
+              <path d="M71 151 60 209l30 4 20-49M149 151l14 58-29 4-19-49" fill="#476667" stroke="#bdd1b9" stroke-width="3" stroke-linejoin="round"/>
+              <path d="m61 204-11 12 38 3 6-13M136 207l7 12 37-3-15-12" fill="#a6bfae"/>
+              <path d="M82 97 69 155q52 25 98-4l-14-53Z" fill="url(#body)" stroke="#c8ddca" stroke-width="3"/>
+              <path d="M99 120q20 8 35-1" stroke="#2d5550" stroke-width="6" fill="none" stroke-linecap="round"/>
+              <path d="M68 111c-25 8-27 47-43 63M154 109c25 7 35 30 55 49" stroke="#a4c0ae" stroke-width="12" stroke-linecap="round" fill="none"/>
+              <path d="m25 174-15 11m15-11 12 13m172-29 17 6m-17-6 9 18" stroke="#c0d7bb" stroke-width="7" stroke-linecap="round"/>
+              <path d="M61 19q51-27 107 6l8 55q-53 37-119-2z" fill="url(#body)" stroke="#d8e8d0" stroke-width="4"/>
+              <path d="M72 45q47-25 88 3l-2 20q-47 22-83-2z" fill="#183936"/>
+              <ellipse cx="97" cy="56" rx="7" ry="10" fill="#aaf4ca"/><ellipse cx="137" cy="56" rx="7" ry="10" fill="#aaf4ca"/>
+              <path d="m108 17 4-16" stroke="#d6e4cc" stroke-width="3"/><circle cx="113" cy="-3" r="6" fill="#baf4cf"/>
+              <path d="M89 27q33-12 60 1" stroke="#f3ffe8" opacity=".6" fill="none" stroke-width="2"/>
+              <circle cx="115" cy="136" r="12" fill="#234e43" stroke="#bfe8bf" stroke-width="2"/><circle cx="115" cy="136" r="5" fill="#b9facf"/>
+              <path d="M75 167q45 15 79-1" stroke="#274c44" stroke-width="3" opacity=".7" fill="none"/>
+            </g>
+            <g transform="translate(380 428)"><circle cx="0" cy="0" r="96" fill="url(#scannerGlow)"/><circle cx="0" cy="0" r="57" fill="none" stroke="#b1ffcf" opacity=".62" stroke-width="1" stroke-dasharray="5 9"/><circle cx="0" cy="0" r="31" fill="none" stroke="#caffda" opacity=".7" stroke-width="1"/><path d="M-70 0H70M0-70V70" stroke="#a9fcd6" opacity=".26" stroke-width="1"/><circle cx="0" cy="0" r="5" fill="#d7ffe0"/></g>
+            <g fill="#f2e7b2" opacity=".65"><circle cx="42" cy="264" r="2"/><circle cx="227" cy="222" r="2"/><circle cx="384" cy="252" r="1.5"/><circle cx="501" cy="202" r="2"/><circle cx="536" cy="391" r="1.5"/></g>
+            <rect width="600" height="650" fill="url(#grain)"/>
+            <rect x="18" y="18" width="564" height="614" rx="16" fill="none" stroke="#d7ffe6" opacity=".22" stroke-width="1"/>
+          </svg>
+          <span class="art-coordinate mono">FIELD SCAN / CONCEPT ART</span>
+          <span class="art-right mono">ILLUSTRATIVE CONCEPT</span>
+        </div>
+      </div>
+
+      <div class="stats" aria-label="Project status">
+        <div class="stat"><span class="label">Current phase</span><strong>Concept design</strong><p class="detail">Systems being documented</p></div>
+        <div class="stat"><span class="label">Engine</span><strong>Unreal Engine 5</strong><p class="detail">Planned development stack</p></div>
+        <div class="stat"><span class="label">First playable</span><strong>Not yet available</strong><p class="detail">Prototype to be developed</p></div>
+        <div class="stat"><span class="label">Latest log</span><strong>13 November 2026</strong><p class="detail">Design version 0.3</p></div>
+      </div>
+
+      <section class="content-section" id="about" aria-labelledby="about-title">
+        <div class="section-header"><div><div class="eyebrow">01 / The premise</div><h2 id="about-title">Survive by helping others survive.</h2></div><p class="aside">WILDLING combines open-world exploration, physical engineering, wildlife observation and the challenge of preparing an entire ecosystem for winter.</p></div>
+        <div class="mission">
+          <div class="panel manifesto"><div class="mini-heading">The mission</div><blockquote>Don't conquer the wilderness.<br><em>Learn to care for it.</em></blockquote><p>A damaged robot wakes in a vast woodland with fragmented memories. Its lost data packets contain the knowledge to repair itself and recover advanced technology. But its purpose is something it must discover.</p></div>
+          <div class="panel"><div class="mini-heading">Core gameplay loop</div><p>Explore the environment, investigate abandoned equipment, observe animal behaviour and decide whether to recover, repair, preserve or repurpose what you find. Every choice shapes a network of habitats that must endure the coming winter.</p><div class="loop" aria-label="Gameplay sequence"><span><b>01</b>Discover</span><span><b>02</b>Scan</span><span><b>03</b>Understand</span><span><b>04</b>Choose</span><span><b>05</b>Build / Repair</span><span><b>06</b>Protect</span></div></div>
+        </div>
+      </section>
+
+      <section class="content-section" id="systems" aria-labelledby="systems-title">
+        <div class="section-header"><div><div class="eyebrow">02 / Under the hood</div><h2 id="systems-title">The systems we're designing.</h2></div><p class="aside">These mechanics are design goals, not finished gameplay features. The first prototype will test how they connect.</p></div>
+        <div class="systems-grid">
+          <article class="system"><div class="symbol" aria-hidden="true">⌁</div><h3>Lost data &amp; blueprints</h3><p>Recover corrupted data, reconstruct skills and learn how machinery works. Knowledge persists; materials must be physically recovered.</p><span class="ref">Research / progression</span></article>
+          <article class="system"><div class="symbol" aria-hidden="true">⚒</div><h3>Scan. Repair. Salvage.</h3><p>Objects are more than loot. Scan for insight, repair for function, salvage for parts or repurpose for new applications.</p><span class="ref">Object interaction</span></article>
+          <article class="system"><div class="symbol" aria-hidden="true">ϟ</div><h3>Robot survival</h3><p>Manage battery power, wear, operating temperature, processing limits and the trade-offs of modular hardware.</p><span class="ref">Machine engineering</span></article>
+          <article class="system"><div class="symbol" aria-hidden="true">♧</div><h3>Living habitats</h3><p>Support real species needs: shelter, food, water, safe territory and movement corridors. A building alone isn't enough.</p><span class="ref">Ecological simulation</span></article>
+          <article class="system"><div class="symbol" aria-hidden="true">◉</div><h3>Learn from wildlife</h3><p>Use observations of beavers, fungi, birds and other organisms to inspire engineering experiments and conservation tools.</p><span class="ref">Scientific fieldwork</span></article>
+          <article class="system"><div class="symbol" aria-hidden="true">❄</div><h3>The winter challenge</h3><p>Prepare connected woodland habitats for extreme weather. The real victory is an ecosystem that can endure without constant intervention.</p><span class="ref">Seasonal objective</span></article>
+        </div>
+      </section>
+
+      <section class="content-section" id="research" aria-labelledby="research-title">
+        <div class="section-header"><div><div class="eyebrow">03 / Nature × technology</div><h2 id="research-title">The forest is a teacher.</h2></div><p class="aside">Specialist software modules will teach genuine scientific ideas while distinguishing established knowledge from experimental and fictional technology.</p></div>
+        <div class="learning">
+          <article class="research-card"><span class="subtext">Field study / Hydrology</span><h3>What can a beaver teach a robot?</h3><p>Observe how dams create wetlands, store water and alter streamflow. Use those observations to investigate low-head hydropower, water monitoring and habitat-safe engineering.</p><div class="research-list"><span>Water flow</span><span>Wetland ecology</span><span>Microhydro research</span></div></article>
+          <article class="research-card"><span class="subtext">Field study / Bioelectronics</span><h3>Can a forest become a sensor network?</h3><p>Study fungal growth, environmental sensing and experimental electrical signalling in mycelium. Combine biological observations with conventional electronics and telemetry.</p><div class="research-list"><span>Fungal ecology</span><span>Biosensors</span><span>Distributed nodes</span></div></article>
+        </div>
+        <p class="science-note"><strong>Science boundary:</strong> Fungal electrical activity is a real research topic; natural mycelium is not established as a dependable digital communications network. Similarly, beaver dams are habitats, not ready-made power stations. Experimental and science-fiction extensions will be identified as such.</p>
+      </section>
+
+      <section class="content-section" id="roadmap" aria-labelledby="roadmap-title">
+        <div class="section-header"><div><div class="eyebrow">04 / Development map</div><h2 id="roadmap-title">From idea to a living world.</h2></div><p class="aside">A milestone-driven roadmap. There are no release dates or completion percentages to announce yet.</p></div>
+        <div class="roadmap">
+          <div class="phase current"><span class="num">PHASE 01</span><h3>Concept &amp; design</h3><p>Define the player robot, gameplay loop, winter victory condition, interaction choices and scientific research paths.</p><span class="phase-state">Current / documenting</span></div>
+          <div class="phase"><span class="num">PHASE 02</span><h3>Systems prototype</h3><p>Implement movement, scanning, object condition, repair, salvage, blueprints and power management in Unreal.</p><span class="phase-state">Next / not started</span></div>
+          <div class="phase"><span class="num">PHASE 03</span><h3>Greenheart slice</h3><p>Build a small woodland area with three species, a handful of data packets, basic shelters and an early frost.</p><span class="phase-state">Planned</span></div>
+          <div class="phase"><span class="num">PHASE 04</span><h3>Expanded ecosystem</h3><p>Explore seasonal simulation, connected habitats, research modules, more wildlife and automated infrastructure.</p><span class="phase-state">Future concept</span></div>
+        </div>
+        <div class="next-step"><span class="emblem" aria-hidden="true">↳</span><div><strong>Next development target: the damaged solar station</strong><p>Create one interactable machine the robot can scan, diagnose, repair, salvage and connect to a habitat sensor. This will test the core design before building a full open world.</p></div></div>
+      </section>
+
+      <section class="content-section" id="journal" aria-labelledby="journal-title">
+        <div class="section-header"><div><div class="eyebrow">05 / Public field notes</div><h2 id="journal-title">Development log.</h2></div><p class="aside">Updates are published as the project progresses. The entries below document design decisions rather than completed software milestones.</p></div>
+        <div class="log-heading"><div class="tiny" id="resultCount" aria-live="polite">3 entries · Latest first</div><div class="filters" role="group" aria-label="Filter development log"><button class="filter" type="button" data-filter="all" aria-pressed="true">All updates</button><button class="filter" type="button" data-filter="design" aria-pressed="false">Game design</button><button class="filter" type="button" data-filter="systems" aria-pressed="false">Systems</button><button class="filter" type="button" data-filter="research" aria-pressed="false">Research</button></div></div>
+        <div class="entries" id="entries">
+          <!-- TO ADD A NEW ENTRY: Copy an <article class="entry"> block. Give it a unique id,
+               date, data-category (design | systems | research), title, and update text.
+               Place it ABOVE earlier entries, then update the visible status/date at top. -->
+          <article class="entry" id="log-003" data-category="research">
+            <div class="entry-meta"><time class="entry-date" datetime="2026-11-13">13 NOV 2026</time><span class="tag">Research / v0.3</span></div>
+            <div><h3>Learning from nature: research modules</h3><p>Added a new design direction inspired by ecological restoration and scientific exploration. Instead of several independent advanced AIs, the robot will use smaller specialist software modules for hydrology, ecology, energy, engineering and signals.</p><ul><li>Beaver engineering as a starting point for watershed studies and microhydro research.</li><li>Mycelium and fungal electrical activity as inspirations for biosensing, with a clear boundary between current science and speculation.</li><li>Observation → hypothesis → experiment → application as an optional learning pathway.</li></ul><a class="permalink" href="#log-003" aria-label="Permanent link to research modules update"># Direct link to entry</a></div>
+          </article>
+          <article class="entry" id="log-002" data-category="systems">
+            <div class="entry-meta"><time class="entry-date" datetime="2026-11-13">13 NOV 2026</time><span class="tag">Systems / v0.2</span></div>
+            <div><h3>Every object should offer a meaningful choice</h3><p>Expanded data-packet progression and robot survival. Scanning provides knowledge, while repairing, salvaging and repurposing have distinct physical outcomes.</p><ul><li>Proposed a reusable interaction framework for scanning, condition, repair and salvage.</li><li>Introduced modular robot components, energy constraints and recovering data fragments.</li><li>Selected a damaged solar station as the first proposed engineering prototype.</li></ul><a class="permalink" href="#log-002" aria-label="Permanent link to object interaction update"># Direct link to entry</a></div>
+          </article>
+          <article class="entry" id="log-001" data-category="design">
+            <div class="entry-meta"><time class="entry-date" datetime="2026-11-13">13 NOV 2026</time><span class="tag">Concept / v0.1</span></div>
+            <div><h3>A robot, a forest and the approaching winter</h3><p>The original game premise took shape: an open-world survival-crafting experience where a damaged robot searches for lost data and builds sustainable habitats for woodland animals.</p><ul><li>Defined the winter-survival campaign objective and eventual springtime payoff.</li><li>Outlined woodland regions, species needs, scanning and blueprint progression.</li><li>Proposed a compact Greenheart vertical slice rather than starting with a huge world.</li></ul><a class="permalink" href="#log-001" aria-label="Permanent link to original game premise update"># Direct link to entry</a></div>
+          </article>
+        </div>
+        <p class="no-results" id="emptyMessage" hidden>No entries in this category yet. Select “All updates” to see the full journal.</p>
+      </section>
+
+      <section class="follow" aria-labelledby="follow-title">
+        <div><div class="eyebrow">Stay connected</div><h2 id="follow-title">Follow the field notes.</h2><p>The WILDLING log lives here on Má Bit. Follow the repository for future changes or join the KÖGwerke community for discussions. No mailing list or playable download is being advertised at this stage.</p></div>
+        <div class="follow-links"><a class="btn primary" href="https://github.com/K-0-G/MaBit" target="_blank" rel="noopener noreferrer">GitHub repository ↗</a><a class="btn secondary" href="https://www.reddit.com/r/KOGwerke/" target="_blank" rel="noopener noreferrer">KÖGwerke community ↗</a></div>
+      </section>
+    </div>
+  </main>
+
+  <footer><div class="wrap footinner"><div><strong style="color:#e5f4e6">WILDLING</strong> · A KáraKÖG game concept<br>Stewardship, not ownership. · © <span id="copyrightYear">2026</span> KáraKÖG</div><div class="footlinks"><a href="./index.html">Má Bit home</a><a href="./kog-village.html">KÖG Village</a><a href="#main">Back to top ↑</a></div><div>Original project; not affiliated with the creators or publishers of its inspirations.</div></div></footer>
+
+  <script>
+    // Small progressive enhancement. Everything important remains visible if JS is disabled.
+    (function () {
+      'use strict';
+      const buttons = Array.from(document.querySelectorAll('[data-filter]'));
+      const entries = Array.from(document.querySelectorAll('.entry[data-category]'));
+      const count = document.getElementById('resultCount');
+      const empty = document.getElementById('emptyMessage');
+      function applyFilter(category) {
+        let visible = 0;
+        for (const entry of entries) {
+          const match = category === 'all' || entry.dataset.category === category;
+          entry.hidden = !match;
+          if (match) visible++;
+        }
+        for (const button of buttons) button.setAttribute('aria-pressed', String(button.dataset.filter === category));
+        if (count) count.textContent = visible + (visible === 1 ? ' entry' : ' entries') + ' · Latest first';
+        if (empty) empty.hidden = visible !== 0;
+      }
+      for (const button of buttons) button.addEventListener('click', () => applyFilter(button.dataset.filter));
+      function revealLinkedEntry() {
+        const hash = window.location.hash;
+        if (!hash || !hash.startsWith('#log-')) return;
+        const target = document.getElementById(hash.slice(1));
+        if (target && target.classList.contains('entry')) applyFilter('all');
+      }
+      window.addEventListener('hashchange', revealLinkedEntry);
+      revealLinkedEntry();
+      const year = document.getElementById('copyrightYear');
+      if (year) year.textContent = String(Math.max(2026, new Date().getFullYear()));
+    })();
+  </script>
+</body>
+</html>
