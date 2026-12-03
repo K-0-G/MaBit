@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080f1c">
+  <title>Má Bit · Awakening</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./game.js" defer></script>
+</head>
+<body>
+  <main class="shell">
+    <header class="masthead"><a href="../index.html">Má Bit <small>KÁRA / KÖG</small></a><span>PROTOTYPE 0.1 · LOCAL CO-OP</span></header>
+    <section class="heading"><div><p class="eyebrow">REGION 001 / AWAKENING</p><h1>Restore the connection.</h1></div><p>Two probes. One shared world. Bring Zero and One to their matching terminals to restore the dormant infrastructure node.</p></section>
+    <section class="game-shell" aria-label="Awakening game">
+      <div class="toolbar"><div class="views" role="group" aria-label="Perspective">
+        <button data-view="orbit" aria-pressed="false">1 · Örbit</button><button data-view="pan" aria-pressed="true">2 · Pan</button><button data-view="traverse" aria-pressed="false">3 · Traverse</button>
+      </div><button id="reset">R · Reset</button></div>
+      <div class="screen"><canvas id="world" width="960" height="576" role="img" aria-label="Shared map of Zero, One, their terminals and the infrastructure node">This game needs a browser supporting Canvas.</canvas></div>
+      <div class="statusbar"><span id="perspective">PAN / shared region</span><strong id="status" role="status" aria-live="polite">NODE DORMANT</strong></div>
+      <div class="players">
+        <section class="player zero"><div><p class="eyebrow">BLUE SHIFT / NAVIGATOR</p><h2>KÖG Zero [0]</h2><p id="zero-status">Terminal inactive</p><small>W A S D · movement</small></div><div class="dpad" role="group" aria-label="Zero movement"><button class="up" data-player="zero" data-dx="0" data-dy="-1" aria-label="Zero up">W</button><button class="left" data-player="zero" data-dx="-1" data-dy="0" aria-label="Zero left">A</button><button class="down" data-player="zero" data-dx="0" data-dy="1" aria-label="Zero down">S</button><button class="right" data-player="zero" data-dx="1" data-dy="0" aria-label="Zero right">D</button></div></section>
+        <section class="player one"><div><p class="eyebrow">RED SHIFT / SENTINEL</p><h2>KÖG One [1]</h2><p id="one-status">Terminal inactive</p><small>Arrow keys · movement</small></div><div class="dpad" role="group" aria-label="One movement"><button class="up" data-player="one" data-dx="0" data-dy="-1" aria-label="One up">↑</button><button class="left" data-player="one" data-dx="-1" data-dy="0" aria-label="One left">←</button><button class="down" data-player="one" data-dx="0" data-dy="1" aria-label="One down">↓</button><button class="right" data-player="one" data-dx="1" data-dy="0" aria-label="One right">→</button></div></section>
+      </div>
+    </section>
+    <section class="notes"><div><p class="eyebrow">DIA / FIELD NOTES</p><p id="message">Locate the two activation terminals. Both probes must occupy their own terminal at the same time. The connection will remain restored until reset.</p></div><div><p class="eyebrow">BACK-FLOW</p><p>Restore shared infrastructure to benefit surrounding habitats. No account, server or personal data is required for this prototype.</p></div></section>
+    <footer>Stewardship, not ownership. <span>Personality is interchangeable. Responsibility is invariant.</span></footer>
+    <noscript>Enable JavaScript to play Awakening.</noscript>
+  </main>
+</body>
+</html>
