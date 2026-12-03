@@ -34,25 +34,47 @@
 @media(max-width:480px){.workspace{--map-height:690px}.node{width:98px}.node[data-id=mabit]{--size:72px}.node.service{width:100px}.model-note{display:none}.map[data-model=atomic] .node:not([data-id=mabit]){--size:39px}}
 
 @media(max-width:360px){.node{width:82px}.node.service{width:88px}.node .caption{letter-spacing:0}.node .name{font-size:11px}}
+
+/* v0.4: the graph and information dock share one map surface. Their geometry is independent. */
+.workspace{display:block;--map-height:clamp(520px,60vh,680px);background:radial-gradient(ellipse at 50% 40%,#233b5838,transparent 70%),#081322}
+.map{background:transparent;height:var(--map-height)}
+.inspector{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-rows: minmax(0,1fr) auto;gap:10px 14px;height:244px;padding:0 16px 12px;border:0;background:transparent;overflow:hidden;scrollbar-gutter:auto;overscroll-behavior:auto}
+.detail-card{border:1px solid var(--line);border-radius:10px;background:linear-gradient(155deg,#16253bed,#0d1929f5);padding:13px 15px;min-width:0;min-height:0;overflow:auto;scrollbar-gutter:stable;overscroll-behavior:contain}
+.inspector .eyebrow{margin-bottom:4px}.inspector .kind{margin-bottom:5px}.inspector h2{font-size:20px;margin-bottom:5px}.inspector .desc{font-size:13px;line-height:1.45}.actions{margin-top:10px;flex-direction:row;flex-wrap:wrap;gap:6px}.actions .action{min-height:36px;padding:6px 10px;font-size:12px}.related{border-top:1px solid var(--line);padding:13px 15px}.related ul{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.related button{min-height:34px;padding:6px 9px;font-size:12px}.hint{grid-column:1/-1;margin:0;font-size:11px;line-height:1.4;color:var(--muted)}
+/* Core is a role, not a permanent identity. Keep the node's identity colour. */
+.map .node[data-id=mabit]:not(.centred){--size:60px}
+.map .node.centred{--size:100px;z-index:4}
+.map[data-model=solar] .node.centred .sphere{background:radial-gradient(circle at 29% 23%,#fff5d0,var(--tint) 24%,var(--shade) 58%,#0a172a 96%);border-color:var(--tint);box-shadow:0 0 45px color-mix(in srgb,var(--tint) 44%,transparent),inset -8px -10px 16px #0005}
+.map[data-model=solar] .node[data-id=mabit].centred .sphere{background:radial-gradient(circle at 30% 25%,#fff2b9,#dba74e 47%,#75401e 96%)}
+.map[data-model=solar] .node[data-id=mabit]:not(.centred) .sphere{background:radial-gradient(circle at 29% 23%,var(--tint),var(--shade) 43%,#0a172a 95%);border-color:var(--tint);box-shadow:0 0 23px #a6c7ff33}
+.map[data-model=neural] .node.centred .sphere{border-radius:44% 47% 38% 45%}
+.map[data-model=atomic] .node:not(.centred){--size:43px}
+.map[data-model=atomic] .node.centred{--size:94px}
+.map[data-model=atomic] .node.centred .sphere{background:radial-gradient(circle at 35% 32%,#eeaaa8 0 15%,transparent 17%),radial-gradient(circle at 67% 34%,#a8ccff 0 15%,transparent 17%),radial-gradient(circle at 37% 65%,#a8ccff 0 15%,transparent 17%),radial-gradient(circle at 65% 66%,#eeaaa8 0 15%,transparent 17%),#1b2a40;box-shadow:0 0 35px color-mix(in srgb,var(--tint) 35%,transparent)}
+.map[data-model=atomic] .node[data-id=mabit]:not(.centred) .sphere{background:radial-gradient(circle at 29% 23%,var(--tint),var(--shade) 43%,#0a172a 95%)}
+.map[data-model=atomic] .node[data-id=mabit]:not(.centred){--size:43px}
+@media(max-width:780px){.workspace{--map-height:650px}.inspector{height:280px}.related ul{grid-template-columns:1fr}.map .node.centred{--size:83px}}
+@media(max-width:560px){.workspace{--map-height:690px}.inspector{grid-template-columns:1fr;grid-template-rows:210px 160px auto;height:420px;padding:0 10px 10px;gap:8px}.related ul{grid-template-columns:repeat(2,minmax(0,1fr))}.map .node.centred{--size:74px}.map .node[data-id=mabit]:not(.centred){--size:49px}.map[data-model=atomic] .node.centred{--size:72px}.map[data-model=atomic] .node:not(.centred){--size:39px}.map[data-model=atomic] .node[data-id=mabit]:not(.centred){--size:39px}.detail-card{padding:10px 12px}.related button{font-size:11px}.hint{font-size:10px}}
 </style>
 </head>
 <body>
 <a class="skip" href="#directory">Skip to destinations</a>
-<header class="masthead shell"><a class="brand" href="./index.html">Má Bit <small>KÁRA / KÖG</small></a><span class="mono">A place in the network · 03</span></header>
+<header class="masthead shell"><a class="brand" href="./index.html">Má Bit <small>KÁRA / KÖG</small></a><span class="mono">A place in the network · 04</span></header>
 <main class="shell">
-<section class="intro"><div><p class="eyebrow">The KáraKÖG constellation</p><h1>Everything begins<br>with a connection.</h1></div><p class="lede">Explore a shared world of community, infrastructure and discovery. Select a neuron to understand its purpose, focus on its connections, or enter a destination.</p></section>
+<section class="intro"><div><p class="eyebrow">The KáraKÖG constellation</p><h1>Everything begins<br>with a connection.</h1></div><p class="lede">Explore a shared world of community, infrastructure and discovery. Select any neuron to bring it to the centre. Explore its connections, or enter a destination.</p></section>
 <div id="interactive" hidden>
-<div class="toolbar"><div class="views" role="group" aria-label="Map perspective"><button id="orbit" aria-pressed="true">Örbit · overview</button><button id="pan" aria-pressed="false">Pan · focus</button></div><div class="model-picker views" role="group" aria-label="Visual model"><span class="mono">Model</span><button data-model="solar" aria-pressed="true">Solar</button><button data-model="neural" aria-pressed="false">Neural</button><button data-model="atomic" aria-pressed="false">Atomic</button></div><span class="mono" id="breadcrumb">Má Bit / constellation</span></div>
+<div class="toolbar"><div class="views" role="group" aria-label="Map perspective"><button id="orbit" aria-pressed="true">Örbit · overview</button><button id="pan" aria-pressed="false">Pan · focus</button></div><div class="model-picker views" role="group" aria-label="Visual model"><span class="mono">Model</span><button data-model="solar" aria-pressed="true">Solar</button><button data-model="neural" aria-pressed="false">Neural</button><button data-model="atomic" aria-pressed="false">Atomic</button></div><button class="control" id="home-centre">Centre Má Bit</button><span class="mono" id="breadcrumb">Má Bit / constellation</span></div>
 <section class="workspace" aria-label="Interactive orbital map">
 <div id="map" class="map" role="group" aria-label="Selectable neurons and their relationships">
 <div class="stage mono" id="stage">Örbital map / constellation</div>
 <span class="model-note" id="model-note"></span><svg class="connections" id="connections" aria-hidden="true"></svg><div id="nodes"></div>
 <div class="legend"><span><i></i> Primary relationship</span><span><i class="dashed"></i> Supporting relationship</span></div></div>
-<aside class="inspector" id="inspector" aria-label="Selected neuron">
+<aside class="inspector" id="inspector" aria-label="Selected neuron information">
+<div class="detail-card">
 <div aria-live="polite" aria-atomic="true"><p class="eyebrow" id="kind">Primary neuron</p><span class="kind" id="state">NETWORK GUIDE</span><h2 id="name">Má Bit</h2><p class="desc" id="description"></p></div>
-<div class="actions"><a id="enter" class="action primary" hidden>Traverse · enter ↗</a><button id="focus" class="action">Pan · focus connections</button><button id="services" class="action" hidden>Reveal potential KÖG services</button></div>
-<div class="related"><p class="mono">Connected neurons</p><ul id="related"></ul></div>
-<p class="hint">Switch models to change the representation, not the network. Select a node to inspect it. Pan narrows the map; Traverse opens a page. Registry also supports holding for 1.5 seconds to reveal proposed services. No registration is needed to explore.</p>
+<div class="actions"><a id="enter" class="action primary" hidden>Traverse · enter ↗</a><button id="focus" class="action">Pan · focus connections</button><button id="services" class="action" hidden>Reveal potential KÖG services</button></div></div>
+<div class="related detail-card"><p class="mono">Connected neurons</p><ul id="related"></ul></div>
+<p class="hint">Select a node to centre it. Má Bit takes its original position; the previous selection returns home. Pan narrows the map; Traverse opens a page. Hold Registry for 1.5 seconds to reveal proposed services.</p>
 </aside></section></div>
 <noscript><p class="nojs">The interactive map needs JavaScript. All existing destinations are available below.</p></noscript>
 <section class="directory" id="directory" aria-label="Destination directory"><div class="directory-head"><div><p class="eyebrow">Traverse / direct access</p><h2>Choose your destination.</h2></div><p>Explore freely · no account required</p></div>
@@ -119,15 +141,17 @@ function visibleIds(){
  return [focusId,...connected(focusId).filter(id=>!nodes[id].service)];
 }
 function layout(ids){
- if(mode==='orbit')return models[model][mobile()?'narrow':'wide'];
+ if(mode==='orbit'){
+  const p={...models[model][mobile()?'narrow':'wide']};
+  if(selected!=='mabit'&&p[selected]) [p.mabit,p[selected]]=[p[selected],p.mabit];
+  return p;
+ }
  if(serviceView){
-  const serviceIds=concepts.map(c=>c[0]), p={registry:[25,17],kog:[75,17]};
+  const serviceIds=concepts.map(c=>c[0]), p={registry:[25,17],kog:[50,45]};
   serviceIds.forEach((id,i)=>{
-   if(mobile())p[id]=[i%2?76:24,38+Math.floor(i/2)*21];
-   else if(model==='solar')p[id]=[20+(i%3)*30,48+Math.floor(i/3)*30];
-   else if(model==='neural')p[id]=[15+(i%3)*35,40+Math.floor(i/3)*36+(i%2)*8];
-   else p[id]=[[13,47],[50,37],[87,47],[25,78],[50,65],[75,78]][i];
-  });return p;
+   if(mobile())p[id]=[[76,17],[19,39],[81,39],[19,64],[81,64],[50,83]][i];
+   else p[id]=[[75,17],[15,42],[85,42],[22,73],[50,80],[78,73]][i];
+  });if(selected!=='kog'&&p[selected])[p.kog,p[selected]]=[p[selected],p.kog];return p;
  }
  const p={[focusId]:[50,46]}, rest=ids.filter(id=>id!==focusId);
  const rx=mobile()?30:34, ry=32;
@@ -135,7 +159,7 @@ function layout(ids){
 }
 function makeNode(id){
  const n=nodes[id], b=document.createElement('button');
- b.type='button';b.className='node'+(n.service?' service':'');b.dataset.id=id;b.style.setProperty('--tint',n.tint);b.style.setProperty('--shade',n.shade);
+ b.type='button';b.className='node'+(n.service?' service':'')+(id===selected?' centred':'');b.dataset.id=id;b.style.setProperty('--tint',n.tint);b.style.setProperty('--shade',n.shade);
  b.setAttribute('aria-label',`${n.name}, ${n.caption}`);b.setAttribute('aria-pressed',String(id===selected));
  for(const [cls,value] of [['sphere',n.symbol],['name',n.name],['caption',n.caption]]){const el=document.createElement('span');el.className=cls;el.textContent=value;if(cls==='sphere')el.setAttribute('aria-hidden','true');b.append(el)}
  b.addEventListener('click',()=>{if(holdFired){holdFired=false;return}select(id)});
@@ -155,7 +179,7 @@ function renderMap(){
  $('model-note').textContent=models[model].note;
  ids.forEach(id=>{const b=makeNode(id),p=positions[id];b.style.left=p[0]+'%';b.style.top=p[1]+'%';container.append(b)});
  $('orbit').setAttribute('aria-pressed',String(mode==='orbit'));$('pan').setAttribute('aria-pressed',String(mode==='pan'));
- $('breadcrumb').textContent=mode==='orbit'?'Má Bit / constellation':serviceView?'Registry / KÖG services':`Má Bit / ${nodes[focusId].name}`;
+ $('breadcrumb').textContent=mode==='orbit'?`Centre / ${nodes[selected].name}`:serviceView?'Registry / KÖG services':`Má Bit / ${nodes[focusId].name}`;
  $('stage').textContent=models[model].name+' / '+(mode==='orbit'?'Örbital map':serviceView?'Potential KÖG services':'Pan / focus');
  drawConnections();
 }
@@ -165,12 +189,12 @@ function drawConnections(){
  const centre=id=>{const r=container.querySelector(`[data-id="${id}"] .sphere`).getBoundingClientRect();return [r.left-rect.left+r.width/2,r.top-rect.top+r.height/2]};
  function shape(tag,attrs){const e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);svg.append(e);return e}
  function ring(cx,cy,rx,ry,rot=0,colour='#8ba4c6',opacity=.25){shape('ellipse',{cx,cy,rx,ry,transform:`rotate(${rot} ${cx} ${cy})`,stroke:colour,'stroke-opacity':opacity,'stroke-width':1})}
- const core=mode==='orbit'?'mabit':serviceView?'kog':focusId;
+ const core=selected;
  const [cx,cy]=centre(core);
  if(model==='solar'){
    if(mode==='orbit'){
     ring(cx,cy,w*.29,h*.30,0,'#e5b96c');ring(cx,cy,w*.40,h*.37,0,'#e5b96c',.15);
-    for(const id of ['kara','kog']){const [x,y]=centre(id);ring(x,y,w*(mobile()?.20:.17),h*.23,0,nodes[id].tint,.24)}
+    for(const id of ['kara','kog'].filter(id=>id!==core)){const [x,y]=centre(id);ring(x,y,w*(mobile()?.20:.17),h*.23,0,nodes[id].tint,.24)}
    }else if(serviceView){ring(cx,cy,w*.32,h*.35,0,nodes.kog.tint,.22)}
    else ring(cx,cy,w*.34,h*.32,0,nodes[core].tint,.25);
  }else if(model==='neural'){
@@ -191,6 +215,7 @@ function drawConnections(){
  edges.forEach(([a,b,support])=>{if(!positions[a]||!positions[b])return;const [x,y]=centre(a),[u,v]=centre(b);const p=document.createElementNS(ns,'path');const bend=model==='neural'?(support?36:24):support?14:0;p.setAttribute('d',`M ${x} ${y} Q ${(x+u)/2+bend} ${(y+v)/2-bend} ${u} ${v}`);p.setAttribute('stroke',support?'#cbb780':nodes[b].tint);p.setAttribute('stroke-opacity',a===selected||b===selected?'.9':'.37');p.setAttribute('stroke-width',model==='neural'&&!support?'2.3':support?'1.2':'1.5');if(support)p.setAttribute('stroke-dasharray','4 6');svg.append(p);if(model==='neural'&&!support){shape('circle',{cx:(x+u)/2+bend/2,cy:(y+v)/2-bend/2,r:2.6,fill:nodes[b].tint,opacity:.7})}});
 }
 function updateInspector(){
+ document.querySelectorAll('.detail-card').forEach(el=>el.scrollTop=0);
  const n=nodes[selected];$('inspector').style.setProperty('--accent',n.tint);$('kind').textContent=n.kind;$('state').textContent=n.state;$('name').textContent=n.name;$('description').textContent=n.desc;
  const enter=$('enter');enter.hidden=!n.href;if(n.href){enter.href=n.href;enter.textContent=`Traverse · ${n.name} ↗`}else enter.removeAttribute('href');
  $('services').hidden=!['registry','kog'].includes(selected)&&!n.service;
@@ -199,12 +224,15 @@ function updateInspector(){
  connected(selected).filter(id=>!nodes[id].service||serviceView).forEach(id=>{const li=document.createElement('li'),b=document.createElement('button'),dot=document.createElement('span');dot.className='dot';dot.style.setProperty('--dot',nodes[id].tint);b.append(dot,document.createTextNode(nodes[id].name));b.onclick=()=>{select(id);container.querySelector(`[data-id="${id}"]`)?.focus({preventScroll:true})};li.append(b);$('related').append(li)});
 }
 function select(id){
- selected=id;$('inspector').scrollTop=0;
- if(!visibleIds().includes(id)){mode='pan';serviceView=false;focusId=id;renderMap()}
- else{container.querySelectorAll('.node').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===id)));drawConnections()}
- updateInspector();
+ const hadNodeFocus=container.contains(document.activeElement);
+ selected=id;
+ if(mode==='pan'&&!serviceView){focusId=id;}
+ else if(!visibleIds().includes(id)){mode='pan';serviceView=false;focusId=id;}
+ renderMap();updateInspector();
+ if(hadNodeFocus)container.querySelector(`[data-id="${id}"]`)?.focus({preventScroll:true});
 }
 function setOrbit(){mode='orbit';serviceView=false;if(nodes[selected].service)selected='kog';renderMap();updateInspector()}
+$('home-centre').onclick=()=>{selected='mabit';setOrbit()};
 function setPan(){mode='pan';serviceView=false;focusId=selected;renderMap();updateInspector()}
 function showServices(){mode='pan';serviceView=true;focusId='kog';if(!['registry','kog'].includes(selected)&&!nodes[selected].service)selected='registry';renderMap();updateInspector()}
 document.querySelectorAll('button[data-model]').forEach(b=>b.onclick=()=>{if(model===b.dataset.model)return;model=b.dataset.model;renderMap();updateInspector()});
