@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>KÖG Handheld — Continuity prototype</title>
+<style>
+:root{--bg:#0b1118;--panel:#111c27;--panel2:#172432;--line:#2c3c4b;--ink:#e8f0f5;--muted:#a5b5c2;--blue:#8bc9ff;--red:#ff969a;--green:#99d8be;--amber:#f5cb8a;--accent:var(--blue);font:16px/1.45 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 51% 0%,#172b3c 0,transparent 57%),var(--bg);color:var(--ink);min-height:100vh}button,input,textarea,select{font:inherit}button{cursor:pointer;color:var(--ink)}button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--blue);outline-offset:3px}button[aria-pressed=true]{background:#294252;border-color:var(--accent);color:#fff}button:hover{border-color:var(--accent)}button:disabled{cursor:not-allowed;opacity:.55}h1,h2,h3,p{margin:0}h1{font-size:clamp(1.35rem,3vw,2rem);letter-spacing:-.045em;line-height:1.15}h2{font-size:1.3rem;letter-spacing:-.035em;line-height:1.2}h3{font-size:.92rem}p,li{color:var(--muted)}small{color:var(--muted);font-size:.76rem}.page{max-width:1160px;margin:auto;padding:24px clamp(12px,3vw,32px) 32px}.mast{display:flex;align-items:center;gap:13px;margin:0 0 24px}.logo{width:44px;height:44px;border:1px solid #435b6b;border-radius:50%;display:grid;place-items:center;font-weight:800;letter-spacing:-.1em;box-shadow:inset 0 0 0 4px #172432;color:var(--green);flex:none}.mast .tag{font-size:.8rem;color:var(--muted);margin-top:4px}.version{margin-left:auto;color:var(--muted);font-size:.75rem;white-space:nowrap}.lab{display:grid;grid-template-columns:235px minmax(0,1fr);gap:20px;align-items:start}.sidebar{border:1px solid var(--line);border-radius:18px;padding:16px;background:#111b25;display:grid;gap:18px}.section-label{font-size:.72rem;font-weight:750;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}.device-list{display:grid;gap:6px}.device-list button,.action{display:flex;gap:8px;align-items:center;justify-content:flex-start;padding:9px 12px;border:1px solid var(--line);border-radius:9px;background:#152330;min-height:42px;text-align:left}.device-list button .device-icon{width:21px;text-align:center;color:var(--accent);font-size:1.02rem}.device-list button span:last-child{flex:1}.stack{display:grid;gap:7px}.action{width:100%;justify-content:center;background:#203242;font-size:.84rem;text-align:center}.action.secondary{background:transparent}.note{font-size:.77rem;line-height:1.5}.sidebar hr{border:0;border-top:1px solid var(--line);margin:0}.status-text{font-size:.78rem;color:var(--green);min-height:1.2em;overflow-wrap:anywhere}.stage{min-width:0;display:grid;gap:12px}.stage-label{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--muted);font-size:.78rem}.stage-label strong{color:var(--ink)}.frame{width:100%;max-width:850px;margin:0 auto;border:1px solid #3c5669;background:#0c1620;border-radius:20px;overflow:hidden;box-shadow:0 20px 60px #0005;min-width:0}.frame.mode-phone{max-width:390px;border:5px solid #293b4a;border-radius:31px}.frame.mode-tablet{max-width:770px;border:5px solid #293b4a;border-radius:23px}.frame.mode-watch{max-width:288px;border:7px solid #31424e;border-radius:42px}.frame.mode-glasses{max-width:670px;border:1px solid #487467;border-radius:14px;background:#0b201d;box-shadow:0 0 30px #49856c22}.app{--accent:var(--blue);padding:16px;display:grid;gap:14px;min-width:0}.app.red{--accent:var(--red)}.app-header{display:flex;align-items:center;justify-content:space-between;gap:10px}.app-brand{font-size:.81rem;font-weight:780;letter-spacing:.08em;display:flex;align-items:center;gap:6px}.orb{width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent);flex:none}.local{font-size:.68rem;color:var(--muted);text-align:right}.seg{display:flex;background:#101c28;border:1px solid var(--line);border-radius:11px;padding:3px;gap:3px}.seg button{flex:1;border:1px solid transparent;border-radius:8px;background:transparent;font-size:.85rem;min-height:38px;padding:6px 5px;display:flex;align-items:center;justify-content:center;gap:7px}.seg button[aria-pressed=true]{background:#203142;border-color:var(--accent)}.seg .nav{color:var(--blue)}.seg .sent{color:var(--red)}.case{display:grid;gap:10px;padding:15px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:12px;background:linear-gradient(115deg,#1a2b3a,#121e28)}.case .eyebrow{color:var(--muted);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase}.case p{font-size:.84rem}.chip{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:700;padding:5px 8px;border-radius:7px;color:var(--amber);border:1px solid #655437;background:#322b20;width:max-content;max-width:100%}.chip .dot{width:7px;height:7px;background:var(--amber);border-radius:50%;flex:none}.layout{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start;min-width:0}.panel{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:13px;display:grid;gap:11px;min-width:0}.panel h3{color:var(--ink);font-size:.87rem}.panel p{font-size:.79rem;line-height:1.55}.panel strong{color:var(--ink)}.timeline{list-style:none;margin:0;padding:0;display:grid;gap:0}.timeline li{position:relative;padding:0 0 12px 16px;line-height:1.4;font-size:.77rem}.timeline li::before{content:"";position:absolute;width:1px;left:4px;height:100%;background:#385267;top:7px}.timeline li:last-child{padding-bottom:0}.timeline li:last-child::before{display:none}.timeline li::after{content:"";position:absolute;width:8px;height:8px;left:0;top:5px;background:#6eb2e0;border-radius:50%;border:1px solid #a4d6fa}.timeline li:last-child::after{background:var(--amber);border-color:var(--amber)}.timeline time{display:block;color:var(--muted);font-size:.68rem;margin-top:2px}.fact{padding:9px;border:1px solid #3a4b57;background:#12202a;border-radius:7px;font-size:.77rem;color:var(--muted)}.fact strong{display:block;margin-bottom:3px}.fact.warning{border-color:#624c39}.field{display:grid;gap:6px}.field label{font-size:.75rem;color:var(--muted)}textarea,select{min-width:0;width:100%;background:#0d1721;color:var(--ink);border:1px solid var(--line);border-radius:7px;padding:9px;font-size:.85rem;resize:vertical}textarea{min-height:70px}textarea::placeholder{color:#7e94a6}.primary{color:#101b22;border:0;background:var(--accent);border-radius:8px;padding:10px;font-weight:700;font-size:.83rem;min-height:42px}.primary:hover{filter:brightness(1.1)}.ghost{border:1px solid var(--line);background:transparent;border-radius:8px;padding:8px 10px;font-size:.76rem;min-height:36px}.foot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:.67rem;color:var(--muted);border-top:1px solid var(--line);padding-top:9px}.foot span:last-child{color:var(--green)}.mode-phone .layout,.mode-watch .layout,.mode-glasses .layout{grid-template-columns:1fr}.mode-watch .app{padding:12px;gap:10px}.mode-watch .app-header{justify-content:center}.mode-watch .app-brand{font-size:.72rem}.mode-watch .seg button{min-height:34px;font-size:.72rem}.mode-watch .seg .role-long{display:none}.mode-watch .case{padding:11px;border-left-width:2px}.mode-watch .case h2{font-size:1.03rem}.mode-watch .case p{font-size:.73rem}.mode-watch .chip{font-size:.65rem}.mode-watch .local{display:none}.mode-watch .panel{padding:9px;gap:8px}.mode-watch .foot{justify-content:center;text-align:center}.mode-glasses .app{padding:14px;gap:14px;color:#d3f3e7}.mode-glasses .app-header,.mode-glasses .foot{color:#b1c7be}.mode-glasses .case{background:#142e29;border-color:#3b685e;border-left-color:var(--accent)}.mode-glasses .panel{background:#112923;border-color:#3b685e}.mode-glasses .seg{background:#102820;border-color:#3b685e}.mode-glasses .seg button[aria-pressed=true]{background:#21443b}.compact-privacy{font-size:.72rem;color:var(--muted);text-align:center}.mode-glasses .case h2{font-size:1.2rem}#journalList{max-height:160px;overflow:auto;display:grid;gap:7px}.journal-entry{font-size:.77rem;padding:7px;background:#0c1822;border-radius:6px;white-space:pre-wrap;overflow-wrap:anywhere}.journal-entry time{display:block;color:var(--muted);font-size:.66rem;margin-bottom:3px}.text-muted{color:var(--muted)}[hidden]{display:none!important}.subtle{font-size:.76rem;color:var(--muted)}.guide{border-top:1px solid var(--line);padding-top:11px;font-size:.78rem;color:var(--muted);line-height:1.6}.guide strong{color:var(--ink)}.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+@media(max-width:740px){.page{padding:14px 10px 20px}.mast{margin-bottom:14px}.logo{width:36px;height:36px}.mast .tag{font-size:.72rem}.version{display:none}.lab{grid-template-columns:1fr;gap:12px}.sidebar{padding:10px;gap:11px}.device-list{display:flex;flex-wrap:wrap;gap:5px}.device-list button{flex:1 1 auto;justify-content:center;padding:7px;min-height:38px;font-size:.74rem;white-space:nowrap}.device-list button .device-icon{display:none}.device-list button span:last-child{flex:none}.sidebar hr{display:none}.sidebar .section-label{margin-bottom:5px}.sidebar .stack{display:flex;flex-wrap:wrap}.sidebar .stack button{width:auto;flex:1;white-space:nowrap;font-size:.75rem;min-height:37px;padding:6px}.sidebar .note{font-size:.7rem}.stage .frame.mode-auto{border-radius:16px}.layout{grid-template-columns:1fr}.frame.mode-tablet{border-width:2px}.app{padding:12px}.stage-label{font-size:.72rem}.stage-label span:last-child{text-align:right}.case{padding:12px}.stage{gap:9px}.guide{font-size:.74rem}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="page">
+<header class="mast">
+  <div class="logo" aria-hidden="true">KÖG</div>
+  <div><h1>KÖG Handheld</h1><p class="tag">One person. Two perspectives. One continuous experience.</p></div>
+  <span class="version">CONTINUITY LAB · v0.1</span>
+</header>
+<main class="lab">
+<aside class="sidebar" aria-label="Device simulation and handoff">
+  <div>
+    <div class="section-label">Interface</div>
+    <div class="device-list" role="group" aria-label="Select interface format">
+      <button type="button" data-mode="auto" aria-pressed="true"><span class="device-icon" aria-hidden="true">◇</span><span>This display</span></button>
+      <button type="button" data-mode="phone" aria-pressed="false"><span class="device-icon" aria-hidden="true">▯</span><span>Phone</span></button>
+      <button type="button" data-mode="tablet" aria-pressed="false"><span class="device-icon" aria-hidden="true">▭</span><span>Tablet</span></button>
+      <button type="button" data-mode="watch" aria-pressed="false"><span class="device-icon" aria-hidden="true">◯</span><span>Watch</span></button>
+      <button type="button" data-mode="glasses" aria-pressed="false"><span class="device-icon" aria-hidden="true">⌑</span><span>Glasses</span></button>
+    </div>
+  </div>
+  <hr>
+  <div>
+    <div class="section-label">Manual handoff</div>
+    <div class="stack">
+      <button type="button" id="exportBtn" class="action">Export snapshot</button>
+      <button type="button" id="importBtn" class="action secondary">Import snapshot</button>
+      <input type="file" id="fileInput" accept=".json,application/json" hidden>
+    </div>
+    <p class="note" style="margin-top:7px">Transfer the exported JSON to another device and import it there. Notes are included in plain text.</p>
+    <p id="storageStatus" class="status-text" role="status"></p>
+  </div>
+  <hr>
+  <button type="button" id="resetBtn" class="action secondary">Reset demo</button>
+</aside>
+<section class="stage" aria-label="Handheld interface preview">
+  <div class="stage-label"><strong id="modeName">Adaptive interface</strong><span id="modeDesc">Responds to your screen size</span></div>
+  <div class="frame mode-auto" id="frame">
+    <div class="app" id="app">
+      <header class="app-header">
+        <div class="app-brand"><span class="orb"></span><span>Má Bit / <span id="profile">Handheld</span></span></div>
+        <span class="local">Local demonstration</span>
+      </header>
+      <div class="seg" role="group" aria-label="Companion perspective">
+        <button class="nav" id="navBtn" type="button" aria-pressed="true"><strong>0</strong><span class="role-long">Navigator</span><span class="sr-only watch-only"> Blue Shift</span></button>
+        <button class="sent" id="sentBtn" type="button" aria-pressed="false"><strong>1</strong><span class="role-long">Sentinel</span><span class="sr-only watch-only"> Red Shift</span></button>
+      </div>
+      <div class="case">
+        <div class="eyebrow" id="caseId">Continuity case 001 · Redacted</div>
+        <h2 id="caseTitle">Community outreach</h2>
+        <div class="chip"><span class="dot"></span><span id="routeStatus">Messaging unavailable</span></div>
+        <p id="caseSummary">Your context is preserved. A different device does not reopen an unavailable communication route.</p>
+      </div>
+      <div class="layout" id="fullLayout">
+        <section class="panel" id="perspectivePanel">
+          <h3 id="perspectiveTitle">Navigator · journey</h3>
+          <div id="navigatorContent">
+            <ol class="timeline">
+              <li><strong>Original enquiry</strong><time>24 October 2026 · Email</time></li>
+              <li><strong>New public contact channel</strong><time>16 December · Public announcement</time></li>
+              <li><strong>Named contact referred</strong><time>18 December · Messenger</time></li>
+              <li><strong>Outgoing message failed</strong><time>18 December · Desktop and mobile</time></li>
+            </ol>
+          </div>
+          <div id="sentinelContent" hidden>
+            <div class="fact"><strong>Desktop evidence</strong>Sending to this recipient is unavailable.</div>
+            <div class="fact" style="margin-top:8px"><strong>Mobile evidence</strong>The recipient label is null. A message is marked unable to send.</div>
+            <div class="fact warning" style="margin-top:8px"><strong>Unknown cause</strong>Do not infer blocking, authorisation or account status. Do not retry through another identity.</div>
+          </div>
+        </section>
+        <section class="panel">
+          <h3>Next action</h3>
+          <p id="handoffText">Hold the conversation context. Wait for the referred contact or independently verify an appropriate official channel.</p>
+          <div class="field">
+            <label for="nextStep">Personal plan (local record only)</label>
+            <select id="nextStep">
+              <option value="wait">Await a response</option>
+              <option value="verify">Verify the official contact channel</option>
+              <option value="draft">Prepare a private draft</option>
+              <option value="archive">Archive the enquiry</option>
+            </select>
+          </div>
+          <button type="button" class="primary" id="reviewBtn">Mark context reviewed</button>
+          <p id="reviewDate" aria-live="polite">Not yet reviewed.</p>
+        </section>
+        <section class="panel" style="grid-column:1/-1">
+          <h3>Personal notes</h3>
+          <div class="field">
+            <label for="noteInput">Record an observation for your next device.</label>
+            <textarea id="noteInput" maxlength="1000" placeholder="Enter a redacted note…" rows="2"></textarea>
+          </div>
+          <button type="button" class="ghost" id="addNote">Save note locally</button>
+          <div id="journalList" aria-live="polite"><p>No notes recorded.</p></div>
+        </section>
+      </div>
+      <div id="compactLayout" hidden>
+        <section class="panel">
+          <h3 id="compactHeading">Current next step</h3>
+          <p id="compactPlan"></p>
+          <button type="button" class="primary" id="compactReview">Mark reviewed</button>
+          <p id="compactReviewDate" aria-live="polite">Not yet reviewed.</p>
+        </section>
+        <p class="compact-privacy" style="margin-top:9px">Names, addresses and notes hidden on glanceable displays.</p>
+      </div>
+      <footer class="foot"><span>Demo data · No message sending</span><span id="reviewStatus">Review pending</span></footer>
+    </div>
+  </div>
+  <div class="guide"><strong>Try a handoff:</strong> review the case in Navigator, record an observation, switch to Sentinel, then change to Watch or Glasses. The same personal plan follows you while sensitive content is hidden. Export and import to transfer the state between devices. No accounts or live services are connected.</div>
+</section>
+</main>
+</div>
+<script>
+"use strict";
+(() => {
+const $=s=>document.getElementById(s);
+const key="kog.handheld.demo.v01";
+const defaultState=()=>({schema:"kog-handheld-0.1",perspective:"navigator",next:"wait",reviewed:null,notes:[]});
+const plans={wait:"Await a response",verify:"Verify the official contact channel",draft:"Prepare a private draft",archive:"Archive the enquiry"};
+const views={auto:["Adaptive interface","Responds to your screen size","Handheld"],phone:["Phone","Pocket interaction · touch","Phone"],tablet:["Tablet","Reading and input workspace","Tablet"],watch:["Watch","Glanceable · redacted","Watch"],glasses:["Glasses","Head-up simulation · redacted","Glasses"]};
+let state=defaultState(), mode="auto", storage=true;
+function clean(data){
+ if(!data||data.schema!=="kog-handheld-0.1"||!["navigator","sentinel"].includes(data.perspective)||!Object.hasOwn(plans,data.next)||!(data.reviewed===null||(typeof data.reviewed==="string"&&data.reviewed.length<=40&&Number.isFinite(Date.parse(data.reviewed))))||!Array.isArray(data.notes)||data.notes.length>30)throw Error("Not a valid KÖG Handheld v0.1 snapshot.");
+ const notes=data.notes.map(n=>{if(!n||typeof n.text!=="string"||!n.text.trim()||n.text.length>1000||typeof n.time!=="string"||n.time.length>40||!Number.isFinite(Date.parse(n.time)))throw Error("Invalid snapshot note.");return{text:n.text,time:n.time}});
+ return {schema:"kog-handheld-0.1",perspective:data.perspective,next:data.next,reviewed:data.reviewed,notes};
+}
+try{const raw=localStorage.getItem(key);if(raw)state=clean(JSON.parse(raw));}catch(e){storage=false;}
+function say(msg){$("storageStatus").textContent=msg}
+function persist(msg){try{localStorage.setItem(key,JSON.stringify(state));storage=true;}catch(e){storage=false;}
+ if(msg)say(msg+(storage?"":" · Browser storage unavailable; export to retain changes."));
+}
+function formatDate(t){return new Intl.DateTimeFormat(undefined,{dateStyle:"medium",timeStyle:"short"}).format(new Date(t));}
+function render(){
+ const sentinel=state.perspective==="sentinel", compact=mode==="watch"||mode==="glasses";
+ $("frame").className="frame mode-"+mode;
+ $("app").classList.toggle("red",sentinel);
+ for(const b of document.querySelectorAll("[data-mode]"))b.setAttribute("aria-pressed",String(b.dataset.mode===mode));
+ $("modeName").textContent=views[mode][0];$("modeDesc").textContent=views[mode][1];$("profile").textContent=views[mode][2];
+ $("navBtn").setAttribute("aria-pressed",String(!sentinel));$("sentBtn").setAttribute("aria-pressed",String(sentinel));
+ for(const node of document.querySelectorAll(".watch-only"))node.hidden=mode!=="watch";
+ $("caseId").textContent=compact?"Continuity case 001":"Continuity case 001 · Redacted";
+ $("caseTitle").textContent=compact?"Outreach paused":"Community outreach";
+ $("caseSummary").textContent=compact?(sentinel?"No retry authorised.":"Your plan is preserved."):(sentinel?"Delivery failure recorded. Cause unknown. Preserve the boundary.":"Your journey continues, but the unavailable messaging route remains closed.");
+ $("perspectiveTitle").textContent=sentinel?"Sentinel · evidence":"Navigator · journey";
+ $("navigatorContent").hidden=sentinel;
+ $("sentinelContent").hidden=!sentinel;
+ $("fullLayout").hidden=compact;$("compactLayout").hidden=!compact;
+ $("nextStep").value=state.next;
+ $("compactHeading").textContent=sentinel?"Boundary":"Current next step";
+ $("compactPlan").textContent=sentinel?"Messaging unavailable. "+plans[state.next]+".":plans[state.next]+".";
+ const review=state.reviewed?"Reviewed "+formatDate(state.reviewed)+".":"Not yet reviewed.";
+ $("reviewDate").textContent=review;$("compactReviewDate").textContent=state.reviewed?"Context reviewed.":"Review pending.";
+ $("reviewStatus").textContent=state.reviewed?"Context reviewed":"Review pending";
+ $("reviewBtn").textContent=state.reviewed?"Review context again":"Mark context reviewed";
+ const list=$("journalList");list.replaceChildren();
+ if(!state.notes.length){const p=document.createElement("p");p.textContent="No notes recorded.";list.append(p);}
+ for(const n of [...state.notes].reverse()){const entry=document.createElement("div");entry.className="journal-entry";const t=document.createElement("time");t.dateTime=n.time;t.textContent=formatDate(n.time);entry.append(t,document.createTextNode(n.text));list.append(entry);}
+}
+for(const b of document.querySelectorAll("[data-mode]"))b.addEventListener("click",()=>{mode=b.dataset.mode;render()});
+function shift(p){state.perspective=p;persist();render()}
+$("navBtn").addEventListener("click",()=>shift("navigator"));$("sentBtn").addEventListener("click",()=>shift("sentinel"));
+$("nextStep").addEventListener("change",e=>{state.next=e.target.value;persist("Personal plan saved.");render()});
+function review(){state.reviewed=new Date().toISOString();persist("Context reviewed. No message sent.");render()}
+$("reviewBtn").addEventListener("click",review);$("compactReview").addEventListener("click",review);
+$("addNote").addEventListener("click",()=>{const text=$("noteInput").value.trim();if(!text){say("Enter a note before saving.");return}if(state.notes.length>=30){say("Note limit reached. Export before resetting.");return}state.notes.push({text,time:new Date().toISOString()});$("noteInput").value="";persist("Note saved.");render()});
+$("exportBtn").addEventListener("click",()=>{const blob=new Blob([JSON.stringify(state,null,2)],{type:"application/json"});const href=URL.createObjectURL(blob);const a=document.createElement("a");a.href=href;a.download="KOG-Handheld-Snapshot.json";document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(href),1500);say("Snapshot export requested. Transfer the downloaded JSON manually.")});
+$("importBtn").addEventListener("click",()=>$("fileInput").click());
+$("fileInput").addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;try{if(f.size>100000)throw Error("Snapshot exceeds 100 KB.");const incoming=clean(JSON.parse(await f.text()));if(!confirm("Replace your current local demo state with this snapshot?"))return;state=incoming;$("noteInput").value="";persist("Snapshot imported.");render()}catch(err){say("Import failed: "+err.message)}});
+$("resetBtn").addEventListener("click",()=>{if(!confirm("Reset this demo and remove its saved notes and review?"))return;state=defaultState();mode="auto";$("noteInput").value="";persist("Demo reset.");render()});
+say(storage?"Local browser state; no live synchronisation.":"Browser storage unavailable; use export for persistence.");
+render();
+})();
+</script>
+</body>
+</html>
