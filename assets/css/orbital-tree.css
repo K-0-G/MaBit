@@ -1,0 +1,185 @@
+/* Fourth projection of the existing map. Use the same colour for each place
+   across models, and keep labels facing the reader as the tree rotates. */
+.registry-link {
+  display: inline-flex;
+  gap: .6rem;
+  align-items: center;
+  min-height: 44px;
+  color: var(--gold);
+  font-weight: 600;
+  text-decoration: none;
+}
+.registry-link:hover { text-decoration: underline; }
+.intro .lede a { text-underline-offset: 3px; }
+.tree-tools {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 14px 16px;
+}
+.tree-tools .turn { display: flex; gap: 5px; }
+.tree-tools .control { min-width: 44px; min-height: 44px; }
+.tree-tools .turn button { padding: 0; font-size: 21px; }
+.tree-tools .control[aria-pressed=true] { border-color: var(--kog); color: var(--kog); }
+#tree-pan { color: var(--kara); border-color: #4c786b; }
+#breadcrumb { overflow-wrap: anywhere; max-width: 100%; }
+.map[data-model=tree] {
+  container-type: inline-size;
+  height: clamp(516px, 62vh, 672px);
+  background: radial-gradient(ellipse at 50% 34%, #1d3e58ad, transparent 68%);
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+}
+.map[data-model=tree]::before {
+  opacity: .57;
+  background-image:
+    radial-gradient(circle at 37% 27%, #cddfff 0 1px, transparent 1.3px),
+    radial-gradient(circle at 23% 76%, #adcbf4 0 .7px, transparent 1.2px),
+    radial-gradient(circle at 52% 63%, #8fb2db 0 .8px, transparent 1px),
+    radial-gradient(circle at 75% 10%, #eaf6ff 0 .7px, transparent 1.1px);
+  background-size: 231px 187px, 147px 167px, 91px 113px, 128px 235px;
+}
+.map[data-model=tree] .model-note { top: 16px; }
+.map[data-model=tree] .node {
+  --size: 56px;
+  --yaw: 0deg;
+  --depth: 1;
+  width: min(23cqw, 132px);
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  gap: 5px;
+  transform: translate(-50%, calc(var(--size) / -2));
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  border-radius: 8px;
+}
+.map[data-model=tree] .node[data-figure=root] { --size: 78px; }
+.map[data-model=tree] .node.service,
+.map[data-model=tree] .field-link { --size: 47px; width: min(30cqw, 138px); }
+.map[data-model=tree] .field-link { --tint: var(--gold); --shade: #88632f; }
+.map[data-model=tree] .node .name {
+  color: #e2ebfb;
+  font-size: 13px;
+  background: #09192bf5;
+  line-height: 1.25;
+  font-weight: 560;
+  padding: 3px 6px;
+  max-width: 100%;
+  border-radius: 5px;
+  border: 1px solid #344d69;
+  text-wrap: balance;
+}
+.map[data-model=tree] .node .caption { display: none; }
+.map[data-model=tree] .node[aria-pressed=true] .name {
+  border-color: #75cbad;
+  color: #a8f5d6;
+  font-weight: 680;
+}
+.map[data-model=tree] .node:hover .name { color: white; border-color: var(--tint); }
+.map[data-model=tree] .node .sphere {
+  position: relative;
+  isolation: isolate;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  transform: perspective(230px) rotateY(var(--yaw)) scale(var(--depth));
+  font-size: calc(var(--size) * .315);
+  font-weight: 650;
+  text-shadow: 0 1px 4px #001124d9;
+  color: #fff;
+  filter: drop-shadow(0 5px 9px #0006);
+}
+.map[data-model=tree] .node[aria-pressed=true] .sphere {
+  outline: none;
+  filter: drop-shadow(0 0 12px #78e6b059) brightness(1.13);
+}
+.map[data-model=tree] .node.holding .sphere { outline: 2px dashed var(--gold); }
+.map[data-model=tree] .sphere::before, .map[data-model=tree] .sphere::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: 0;
+  transform: none;
+  border: 0;
+}
+.map[data-model=tree] [data-figure=folder] .sphere { padding-top: calc(var(--size) * .16); }
+.map[data-model=tree] [data-figure=folder] .sphere::before {
+  inset: 7% 0 10%;
+  clip-path: polygon(0 0, 37% 0, 48% 14%, 100% 14%, 100% 100%, 0 100%);
+  background: linear-gradient(160deg, var(--tint), var(--shade) 45%, #112a3f);
+  border-radius: 5px;
+}
+.map[data-model=tree] [data-figure=folder] .sphere::after {
+  inset: 30% 1% 6%;
+  border: 1px solid var(--tint);
+  border-radius: 4px 4px 6px 6px;
+  background: linear-gradient(135deg, var(--tint) -55%, var(--shade) 86%);
+  transform: perspective(100px) rotateX(-11deg);
+  box-shadow: 0 -3px #eff9ffcb, 0 4px 0 #101e30, inset 0 2px #ffffff38;
+}
+.map[data-model=tree] [data-figure=page] .sphere::before {
+  inset: 5% 13%;
+  border-radius: 4px;
+  border: 1px solid var(--tint);
+  background: linear-gradient(146deg, var(--tint) -25%, var(--shade) 68%, #152940 148%);
+  clip-path: polygon(0 0, 68% 0, 100% 26%, 100% 100%, 0 100%);
+  box-shadow: inset 0 -4px #0003;
+}
+.map[data-model=tree] [data-figure=page] .sphere::after {
+  inset: 5% 13% 71% 63%;
+  background: var(--tint);
+  clip-path: polygon(0 0, 100% 100%, 0 100%);
+}
+.map[data-model=tree] [data-figure=root] .sphere {
+  transform: scaleY(.58);
+  border: 1px solid #ecfbff;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #eaf8ff, #8cc4ea 75%);
+  box-shadow: 0 11px 0 -2px #5684af, 0 14px 0 -2px #8cceef, 0 0 32px #74c4ff6e;
+  color: #153455;
+  font: 620 42px/1 ui-monospace, monospace;
+  text-shadow: none;
+}
+.map[data-model=tree] [data-figure=root] .sphere::before {
+  inset: -15%;
+  border: 1px solid #97dafa66;
+  border-radius: 50%;
+}
+.map[data-model=tree] [data-figure=root] .sphere::after {
+  inset: 6%;
+  border: 1px solid #264b6773;
+  border-radius: 50%;
+}
+.map[data-model=tree] .field-link .name { color: var(--gold); }
+.map[data-model=tree] .legend { bottom: 13px; justify-content: center; }
+.map[data-model=tree] ~ .inspector { height: auto; grid-template-rows: auto auto; }
+.map[data-model=tree] ~ .inspector .detail-card { overflow: visible; scrollbar-gutter: auto; }
+.map[data-model=tree] ~ .inspector :is(.action,.related button) { min-height: 44px; }
+@container (max-width: 650px) {
+  .map[data-model=tree] .node { --size: 45px; }
+  .map[data-model=tree] .node.service, .map[data-model=tree] .field-link { --size: 40px; }
+  .map[data-model=tree] .node[data-figure=root] { --size: 60px; }
+  .map[data-model=tree] .node .name { font-size: 12px; padding: 3px; }
+  .map[data-model=tree] .stage { font-size: 10px; }
+  .map[data-model=tree] .model-note { display: none; }
+}
+@container (max-width: 380px) {
+  .map[data-model=tree] .legend { font-size: 10px; gap: 5px; left: 3px; right: 3px; }
+  .map[data-model=tree] .legend i { width: 12px; }
+  .map[data-model=tree] .node .name { font-size: 11px; }
+}
+@media (max-width: 560px) {
+  .map[data-model=tree] { height: 552px; }
+  .map[data-model=tree] ~ .inspector { grid-template-rows: auto auto auto; }
+  .tree-tools { gap: 7px; padding: 0 7px 13px; }
+  .tree-tools .control { font-size: 12px; padding: 7px 9px; }
+  .tree-tools .turn button { font-size: 20px; }
+  .tree-tools #tree-pan { flex-basis: 100%; }
+  .toolbar .model-picker { gap: 4px; }
+  .toolbar .model-picker .mono { display: none; }
+}

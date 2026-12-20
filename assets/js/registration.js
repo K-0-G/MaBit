@@ -91,8 +91,10 @@ nodes.forEach(node => node.addEventListener('click', () => {
 $('suggest-alias').addEventListener('click', () => {
   const suggestion = aliasSuggestion($('display-name').value);
   $('alias').value = suggestion;
+  // Programmatic changes do not trigger the form's input listener.
+  clearReceipt();
   activate(fields.find(f => f.dataset.field === 'alias'));
-  $('status').textContent = suggestion ? 'Alias suggested. You can edit it; availability is not checked.' : 'No ASCII suggestion is available. Enter your own alias or leave it blank.';
+  $('status').textContent = suggestion ? 'Alias suggested. You can edit it. Availability is unchecked.' : 'No ASCII suggestion is available. Enter your own alias or leave it blank.';
 });
 // All data remains in this page. textContent avoids treating names as markup.
 form.addEventListener('submit', event => {
@@ -113,12 +115,17 @@ form.addEventListener('submit', event => {
   $('status').textContent = 'Local preview only. No account created.';
   scheduleDraw();
 });
-form.addEventListener('input', () => { $('receipt').hidden = true; $('receipt-list').replaceChildren(); scheduleDraw(); });
+function clearReceipt() {
+  $('receipt').hidden = true;
+  $('receipt-list').replaceChildren();
+  scheduleDraw();
+}
+form.addEventListener('input', clearReceipt);
 form.addEventListener('reset', () => {
-  $('receipt').hidden = true; $('receipt-list').replaceChildren();
+  clearReceipt();
   requestAnimationFrame(() => { activate(fields[0]); $('goal').focus(); });
 });
-$('edit').addEventListener('click', () => { $('receipt').hidden = true; $('receipt-list').replaceChildren(); $('goal').focus(); scheduleDraw(); });
+$('edit').addEventListener('click', () => { clearReceipt(); $('goal').focus(); });
 $('back-nodes').addEventListener('click', () => {
   const node = nodes.find(n => n.dataset.node === activeNodes[0]) || nodes[0];
   node.focus({preventScroll: true});
@@ -129,3 +136,19 @@ new ResizeObserver(scheduleDraw).observe(map);
 new ResizeObserver(scheduleDraw).observe($('registration'));
 $('preview').disabled = false;
 activate(fields[0]);
+
+// Open a named section from the orbital tree. Only field IDs are recognised.
+function followBranch() {
+  const id = location.hash.slice(1);
+  const field = fields.find(row => row.dataset.field === id);
+  if (!field && id !== 'registration') return;
+  document.querySelector('.home').href = './index.html#tree/registry';
+  if (field) {
+    const control = field.querySelector('input, select');
+    control.focus({preventScroll: true});
+    activate(field);
+    field.scrollIntoView({block: 'center', behavior: 'instant'});
+  }
+}
+window.addEventListener('hashchange', followBranch);
+followBranch();
