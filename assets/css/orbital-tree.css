@@ -46,7 +46,7 @@
   --size: 56px;
   --yaw: 0deg;
   --depth: 1;
-  width: min(23cqw, 132px);
+  width: min(24cqw, 132px);
   min-width: 44px;
   min-height: 44px;
   padding: 0;
@@ -172,6 +172,9 @@
   .map[data-model=tree] .legend { font-size: 10px; gap: 5px; left: 3px; right: 3px; }
   .map[data-model=tree] .legend i { width: 12px; }
   .map[data-model=tree] .node .name { font-size: 11px; }
+}
+@container (max-width: 345px) {
+  .map[data-model=tree] .node .name { padding-inline: 1px; letter-spacing: -.3px; }
 }
 @media (max-width: 560px) {
   .map[data-model=tree] { height: 552px; }

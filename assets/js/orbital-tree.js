@@ -66,11 +66,11 @@ window.createOrbitalTree = function createOrbitalTree({map, container, svg, node
   }
 
   function drawOverview() {
-    // Look down onto the same four suspended branches as the camera tilts.
-    const cy = height * (0.445 - 0.04 * tilt);
-    const rx = Math.min(width * 0.406, 470) * (1 - 0.13 * tilt);
-    const ry = height * (0.145 + 0.161 * tilt);
-    const top = place(root, width / 2, height * (0.14 + 0.265 * tilt));
+    // Keep the far branch below the root label and leave room for the front leaves.
+    const cy = height * (0.47 - 0.065 * tilt);
+    const rx = Math.min(width * 0.39, 470) * (1 - 0.1 * tilt);
+    const ry = height * (0.155 + 0.117 * tilt);
+    const top = place(root, width / 2, height * (0.11 + 0.295 * tilt));
     const points = new Map([[root, top]]);
     const branch = parent.get(view.selected) === root ? view.selected : parent.get(view.selected);
     for (const factor of [1, 1.06]) {
