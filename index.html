@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080f1c">
 <meta name="description" content="Explore the Má Bit constellation: community, services, games and research.">
-<title>Má Bit · Örbital Map</title>
+<title>Má Bit · Tree &amp; Örbital Map</title>
 <style>
 :root{color-scheme:dark;--bg:#080f1c;--panel:#101c2d;--text:#eef4ff;--muted:#a9bbd2;--line:#30445c;--kara:#a8edc2;--kog:#a6c7ff;--gold:#efd2a0;--violet:#d4c5ff;--coral:#f2b4a6}
 *{box-sizing:border-box}body{margin:0;font:15px/1.6 system-ui,sans-serif;background:radial-gradient(ellipse at 45% 15%,#192c47 0,transparent 55%),var(--bg);color:var(--text)}a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}button,a{touch-action:manipulation}button:focus-visible,a:focus-visible,summary:focus-visible{outline:2px solid white;outline-offset:4px}[hidden]{display:none!important}.shell{max-width:1440px;margin:auto;padding:0 36px}.skip{position:absolute;left:16px;top:-100px;z-index:20}.skip:focus{top:10px;background:var(--bg);padding:10px}.masthead{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:23px;border-bottom:1px solid var(--line)}.brand{text-decoration:none;font-size:25px;font-weight:650;letter-spacing:-1px}.brand small{font:10px ui-monospace,monospace;color:var(--muted);letter-spacing:2px;margin-left:12px}.mono,.eyebrow{font:11px/1.5 ui-monospace,monospace;letter-spacing:1.6px;text-transform:uppercase;color:var(--muted)}.eyebrow{color:var(--kara);margin:0 0 9px}h1,h2,h3,p{margin:0}h1{font-size:clamp(32px,4vw,50px);font-weight:500;line-height:1.09;letter-spacing:-1.8px}h2{font-size:23px;font-weight:540;line-height:1.3}h3{font-size:16px;font-weight:550}.intro{display:flex;justify-content:space-between;align-items:end;gap:24px;padding-block:30px 23px}.intro p.lede{max-width:440px;color:var(--muted)}.toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:12px 16px;border:1px solid var(--line);border-radius:12px 12px 0 0;background:#101c2d}.views{display:flex;gap:6px;flex-wrap:wrap}.control,.views button,.action{border:1px solid #49607a;border-radius:7px;background:#14243a;padding:9px 13px;text-decoration:none;font-size:13px;min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:6px}.views button[aria-pressed=true]{background:#d6e6ff;color:#0c1b2b;border-color:#d6e6ff;font-weight:650}.control:hover,.action:hover,.views button:hover{filter:brightness(1.2)}.action.primary{background:var(--kara);color:#0b241b;border-color:var(--kara);font-weight:650}.workspace{display:grid;grid-template-columns:minmax(0,1fr) 310px;border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;overflow:hidden;background:#0a1424}.map{position:relative;isolation:isolate;min-height:610px;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#233b5838,transparent 65%),#081322}.map::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.4;background-image:radial-gradient(circle at 20% 32%,#fff 0 1px,transparent 1.5px),radial-gradient(circle at 74% 66%,#a6c7ff 0 1px,transparent 1.5px),radial-gradient(circle at 48% 78%,#fff 0 .7px,transparent 1.5px);background-size:231px 193px,337px 257px,153px 219px}.stage{position:absolute;top:16px;left:17px;z-index:2;pointer-events:none}.connections{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.connections path,.connections ellipse{fill:none;vector-effect:non-scaling-stroke}.node{--size:60px;--tint:#a6c7ff;--shade:#3a6493;position:absolute;transform:translate(-50%,-50%);z-index:3;border:0;background:transparent;text-align:center;display:flex;flex-direction:column;align-items:center;gap:5px;width:144px;padding:5px;color:var(--text);user-select:none;-webkit-touch-callout:none}.node .sphere{position:relative;display:grid;place-items:center;flex-shrink:0;width:var(--size);height:var(--size);border-radius:50%;border:1px solid var(--tint);background:radial-gradient(circle at 29% 23%,var(--tint),var(--shade) 43%,#0a172a 95%);box-shadow:inset -7px -9px 16px #0007,0 0 23px color-mix(in srgb,var(--tint) 20%,transparent);font-size:calc(var(--size)*.33);font-weight:450;text-shadow:0 2px 9px #000}.sphere::before{content:"";position:absolute;inset:8%;border-top:1px solid #fff5;border-radius:50%;transform:rotate(-33deg)}.node[aria-pressed=true] .sphere{outline:2px solid var(--tint);outline-offset:5px;box-shadow:0 0 35px color-mix(in srgb,var(--tint) 42%,transparent)}.node:hover .sphere{filter:brightness(1.22)}.node.holding .sphere{outline:3px dashed var(--gold);outline-offset:5px}.node .name{font-size:14px;line-height:1.22;font-weight:650;text-shadow:0 2px 6px #000}.node .caption{font:10px/1.2 ui-monospace,monospace;letter-spacing:.4px;color:#b9c9da;text-shadow:0 2px 5px #000}.node[data-id=mabit]{--size:106px}.node[data-id=kara],.node[data-id=kog]{--size:79px}.node[data-id=awakening]{--size:76px}.node.service{--size:44px}.node.service .name{font-size:12px}.legend{position:absolute;left:16px;right:16px;bottom:12px;display:flex;flex-wrap:wrap;gap:12px;font-size:11px;color:var(--muted);pointer-events:none}.legend span{display:flex;gap:6px;align-items:center}.legend i{width:19px;border-top:2px solid #b3c5dc}.legend .dashed{border-top-style:dashed;color:var(--gold);border-color:var(--gold)}.inspector{padding:23px 20px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:18px;background:linear-gradient(155deg,#16253b,#0b1523)}.inspector .eyebrow{color:var(--accent,var(--kog))}.inspector h2{margin-bottom:10px}.desc{font-size:14px;color:#c2d0e2}.kind{display:inline-block;color:var(--muted);border:1px solid var(--line);border-radius:5px;padding:3px 8px;font:10px/1.5 ui-monospace,monospace;letter-spacing:.6px;margin-bottom:12px}.actions{display:flex;flex-direction:column;gap:8px}.related{border-top:1px solid var(--line);padding-top:15px}.related ul{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}.related button{display:flex;width:100%;align-items:center;gap:9px;text-align:left;background:#ffffff06;border:1px solid var(--line);border-radius:7px;padding:9px 10px;min-height:42px;font-size:13px}.related button:hover{background:#ffffff12}.dot{width:8px;height:8px;border-radius:50%;background:var(--dot);flex-shrink:0}.hint{color:var(--muted);font-size:12px;margin-top:auto}.directory{padding-block:25px;border-bottom:1px solid var(--line)}.directory-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:14px}.directory-head p{color:var(--muted);font-size:13px}.destinations{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}.destination{display:block;text-decoration:none;border:1px solid var(--line);border-radius:9px;background:#101c2d;padding:13px 14px;min-width:0}.destination:hover{border-color:var(--accent)}.destination strong{display:block;margin:4px 0;color:var(--accent);font-size:15px}.destination small{color:var(--muted);font-size:12px}.story{padding-block:24px}.story summary{cursor:pointer;color:var(--muted)}.story h2{margin:20px 0 10px}.story p{max-width:850px;color:var(--muted)}footer{display:flex;justify-content:space-between;gap:16px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-block:20px!important}.nojs{padding:15px;color:var(--gold)}
@@ -59,25 +59,34 @@
 @media(min-width:1041px){.destinations{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:1200px){.destinations{grid-template-columns:repeat(6,minmax(0,1fr))}}
 </style>
+<link rel="stylesheet" href="./assets/css/orbital-tree.css">
 </head>
 <body>
 <a class="skip" href="#directory">Skip to destinations</a>
-<header class="masthead shell"><a class="brand" href="./index.html">Má Bit <small>KÁRA / KÖG</small></a><span class="mono">A place in the network · 04</span></header>
+<header class="masthead shell"><a class="brand" href="./index.html">Má Bit <small>KÁRA / KÖG</small></a><a class="registry-link" href="./registration.html">Registry <span aria-hidden="true">↗</span></a></header>
 <main class="shell">
-<section class="intro"><div><p class="eyebrow">The KáraKÖG constellation</p><h1>Everything begins<br>with a connection.</h1></div><p class="lede">Explore a shared world of community, infrastructure and discovery. Select any neuron to bring it to the centre. Explore its connections, or enter a destination.</p></section>
+<section class="intro"><div><p class="eyebrow">The KáraKÖG constellation</p><h1>Everything begins<br>with a connection.</h1></div><p class="lede">Follow a branch from Má Bit. Use Örbit to look around, Pan to see connections and Traverse to open a page. You can also use the <a href="#directory">destination directory</a>.</p></section>
 <div id="interactive" hidden>
-<div class="toolbar"><div class="views" role="group" aria-label="Map perspective"><button id="orbit" aria-pressed="true">Örbit · overview</button><button id="pan" aria-pressed="false">Pan · focus</button></div><div class="model-picker views" role="group" aria-label="Visual model"><span class="mono">Model</span><button data-model="solar" aria-pressed="true">Solar</button><button data-model="neural" aria-pressed="false">Neural</button><button data-model="atomic" aria-pressed="false">Atomic</button></div><button class="control" id="home-centre">Centre Má Bit</button><span class="mono" id="breadcrumb">Má Bit / constellation</span></div>
+<div class="toolbar"><div class="views" role="group" aria-label="Map perspective"><button id="orbit" aria-pressed="true">Örbit · overview</button><button id="pan" aria-pressed="false">Pan · focus</button></div><div class="model-picker views" role="group" aria-label="Visual model"><span class="mono">Model</span><button data-model="tree" id="tree-model" aria-pressed="false" hidden>Tree</button><button data-model="solar" aria-pressed="true">Solar</button><button data-model="neural" aria-pressed="false">Neural</button><button data-model="atomic" aria-pressed="false">Atomic</button></div><button class="control" id="home-centre">Centre Má Bit</button><span class="mono" id="breadcrumb">Má Bit / constellation</span></div>
 <section class="workspace" aria-label="Interactive orbital map">
 <div id="map" class="map" role="group" aria-label="Selectable neurons and their relationships">
 <div class="stage mono" id="stage">Örbital map / constellation</div>
 <span class="model-note" id="model-note"></span><svg class="connections" id="connections" aria-hidden="true"></svg><div id="nodes"></div>
 <div class="legend"><span><i></i> Primary relationship</span><span><i class="dashed"></i> Supporting relationship</span></div></div>
+<div class="tree-tools" id="tree-tools" hidden>
+  <div class="turn" role="group" aria-label="Rotate the tree">
+    <button class="control" type="button" id="tree-left" aria-label="Orbit left">↶</button>
+    <button class="control" type="button" id="tree-right" aria-label="Orbit right">↷</button>
+  </div>
+  <button type="button" class="control" id="tree-tilt" aria-pressed="false">View from above</button>
+  <button type="button" class="control" id="tree-pan">Pan to selection</button>
+</div>
 <aside class="inspector" id="inspector" aria-label="Selected neuron information">
 <div class="detail-card">
 <div aria-live="polite" aria-atomic="true"><p class="eyebrow" id="kind">Primary neuron</p><span class="kind" id="state">NETWORK GUIDE</span><h2 id="name">Má Bit</h2><p class="desc" id="description"></p></div>
 <div class="actions"><a id="enter" class="action primary" hidden>Traverse · enter ↗</a><button id="focus" class="action">Pan · focus connections</button><button id="services" class="action" hidden>Reveal potential KÖG services</button></div></div>
 <div class="related detail-card"><p class="mono">Connected neurons</p><ul id="related"></ul></div>
-<p class="hint">Select a node to centre it. Má Bit takes its original position; the previous selection returns home. Pan narrows the map; Traverse opens a page. Hold Registry for 1.5 seconds to reveal proposed services.</p>
+<p class="hint" id="map-hint">Select a node to centre it. Má Bit takes its original position; the previous selection returns home. Pan narrows the map; Traverse opens a page. Hold Registry for 1.5 seconds to reveal proposed services.</p>
 </aside></section></div>
 <noscript><p class="nojs">The interactive map needs JavaScript. All existing destinations are available below.</p></noscript>
 <section class="directory" id="directory" aria-label="Destination directory"><div class="directory-head"><div><p class="eyebrow">Traverse / direct access</p><h2>Choose your destination.</h2></div><p>Explore freely · no account required</p></div>
@@ -105,6 +114,7 @@
 </details>
 </main>
 <footer class="shell"><p>Explore the development of KáraKÖG · <a href="https://github.com/K-0-G/MaBit">GitHub repository</a></p><span>Stewardship begins with connection.</span></footer>
+<script src="./assets/js/orbital-tree.js"></script>
 <script>
 'use strict';
 // One data registry drives map nodes, descriptions, links and relationships.
@@ -132,13 +142,18 @@ const edges=[['mabit','kara'],['mabit','kog'],['mabit','orbit'],['mabit','awaken
 const overview=['mabit','kara','kog','registry','village','orbit','awakening','wildling','escape'];
 // Models are layout policies over the same node and edge registry.
 const models={
+ tree:{name:'Tree',note:'Root · branches · destinations'},
  solar:{name:'Solar',note:'Sun · planets · moons',wide:{mabit:[50,43],kara:[23,32],kog:[77,32],registry:[10,55],village:[30,67],orbit:[50,13],awakening:[50,80],wildling:[88,59],escape:[70,75]},narrow:{mabit:[50,34],kara:[20,49],kog:[80,49],registry:[18,67],village:[18,83],orbit:[50,14],awakening:[50,84],wildling:[82,68],escape:[82,84]}},
  neural:{name:'Neural',note:'Brain · neurons · synapses',wide:{mabit:[50,44],kara:[28,25],kog:[72,25],registry:[12,48],village:[28,76],orbit:[51,13],awakening:[53,79],wildling:[86,65],escape:[70,79]},narrow:{mabit:[50,43],kara:[20,28],kog:[80,28],registry:[18,49],village:[18,75],orbit:[50,13],awakening:[50,84],wildling:[81,68],escape:[82,84]}},
  atomic:{name:'Atomic',note:'Nucleus · electron shells',wide:{mabit:[50,45],kara:[31,32],kog:[69,58],registry:[12,45],village:[30,77],orbit:[50,13],awakening:[50,80],wildling:[88,45],escape:[70,78]},narrow:{mabit:[50,45],kara:[25,31],kog:[75,59],registry:[17,49],village:[18,76],orbit:[50,13],awakening:[50,83],wildling:[83,37],escape:[82,80]}}
 };
 const $=id=>document.getElementById(id), map=$('map'), container=$('nodes'), svg=$('connections');
-let selected='mabit', mode='orbit', focusId='mabit', serviceView=false, positions={}, timer=null, holdFired=false, model='solar';
+let selected='mabit', mode='orbit', focusId='mabit', serviceView=false, positions={}, timer=null, holdFired=false;
 const mobile=()=>map.clientWidth<560;
+const mapHint=$('map-hint').textContent;
+const tree=window.createOrbitalTree?.({map,container,svg,nodes,edges,select});
+let model=tree?'tree':'solar';
+$('tree-model').hidden=!tree;
 const connected=id=>[...new Set(edges.filter(e=>e[0]===id||e[1]===id).map(e=>e[0]===id?e[1]:e[0]))];
 function visibleIds(){
  if(mode==='orbit')return overview;
@@ -179,14 +194,26 @@ function makeNode(id){
  return b;
 }
 function renderMap(){
- const ids=visibleIds();positions=layout(ids);container.replaceChildren();map.dataset.model=model;
+ const ids=visibleIds(), inTree=model==='tree';
+ tree?.stop();
+ positions=inTree?{}:layout(ids);
+ container.replaceChildren();
+ map.dataset.model=model;
+ $('tree-tools').hidden=!inTree||mode!=='orbit';
+ $('map-hint').textContent=inTree?tree.hint(mode,selected,serviceView):mapHint;
  document.querySelectorAll('[data-model]').forEach(b=>{if(b.tagName==='BUTTON')b.setAttribute('aria-pressed',String(b.dataset.model===model))});
  $('model-note').textContent=models[model].note;
- ids.forEach(id=>{const b=makeNode(id),p=positions[id];b.style.left=p[0]+'%';b.style.top=p[1]+'%';container.append(b)});
+ ids.forEach(id=>{
+  const b=makeNode(id);
+  if(!inTree){const p=positions[id];b.style.left=p[0]+'%';b.style.top=p[1]+'%'}
+  container.append(b);
+ });
  $('orbit').setAttribute('aria-pressed',String(mode==='orbit'));$('pan').setAttribute('aria-pressed',String(mode==='pan'));
- $('breadcrumb').textContent=mode==='orbit'?`Centre / ${nodes[selected].name}`:serviceView?'Registry / KÖG services':`Má Bit / ${nodes[focusId].name}`;
+ $('breadcrumb').textContent=inTree?tree.path(selected):mode==='orbit'?`Centre / ${nodes[selected].name}`:serviceView?'Registry / KÖG services':`Má Bit / ${nodes[focusId].name}`;
  $('stage').textContent=models[model].name+' / '+(mode==='orbit'?'Örbital map':serviceView?'Potential KÖG services':'Pan / focus');
- drawConnections();
+ if(inTree){
+   tree.render({mode,selected,serviceView,ids});
+ }else drawConnections();
 }
 function drawConnections(){
  const rect=map.getBoundingClientRect(),w=rect.width,h=rect.height;svg.setAttribute('viewBox',`0 0 ${w} ${h}`);svg.replaceChildren();
@@ -222,9 +249,11 @@ function drawConnections(){
 function updateInspector(){
  document.querySelectorAll('.detail-card').forEach(el=>el.scrollTop=0);
  const n=nodes[selected];$('inspector').style.setProperty('--accent',n.tint);$('kind').textContent=n.kind;$('state').textContent=n.state;$('name').textContent=n.name;$('description').textContent=n.desc;
- const enter=$('enter');enter.hidden=!n.href;if(n.href){enter.href=n.href;enter.textContent=`Traverse · ${n.name} ↗`}else enter.removeAttribute('href');
+ const enter=$('enter');enter.hidden=!n.href;if(n.href){enter.href=n.href+(selected==='registry'&&model==='tree'?'#registration':'');enter.textContent=`Traverse · ${n.name} ↗`}else enter.removeAttribute('href');
  $('services').hidden=!['registry','kog'].includes(selected)&&!n.service;
  $('focus').textContent=mode==='pan'&&focusId===selected&&!serviceView?'Return to Örbit':'Pan · focus connections';
+ if(model==='tree'&&mode==='orbit')$('tree-pan').textContent=selected==='registry'?'Pan to fields':'Pan to selection';
+ if(model==='tree'&&mode==='orbit'&&selected==='registry')$('focus').textContent='Pan · Registry fields';
  $('related').replaceChildren();
  connected(selected).filter(id=>!nodes[id].service||serviceView).forEach(id=>{const li=document.createElement('li'),b=document.createElement('button'),dot=document.createElement('span');dot.className='dot';dot.style.setProperty('--dot',nodes[id].tint);b.append(dot,document.createTextNode(nodes[id].name));b.onclick=()=>{select(id);container.querySelector(`[data-id="${id}"]`)?.focus({preventScroll:true})};li.append(b);$('related').append(li)});
 }
@@ -237,15 +266,36 @@ function select(id){
  if(hadNodeFocus)container.querySelector(`[data-id="${id}"]`)?.focus({preventScroll:true});
 }
 function setOrbit(){mode='orbit';serviceView=false;if(nodes[selected].service)selected='kog';renderMap();updateInspector()}
-$('home-centre').onclick=()=>{selected='mabit';setOrbit()};
+$('home-centre').onclick=()=>{tree?.reset();selected='mabit';setOrbit()};
 function setPan(){mode='pan';serviceView=false;focusId=selected;renderMap();updateInspector()}
 function showServices(){mode='pan';serviceView=true;focusId='kog';if(!['registry','kog'].includes(selected)&&!nodes[selected].service)selected='registry';renderMap();updateInspector()}
 document.querySelectorAll('button[data-model]').forEach(b=>b.onclick=()=>{if(model===b.dataset.model)return;model=b.dataset.model;renderMap();updateInspector()});
 $('orbit').onclick=setOrbit;$('pan').onclick=setPan;$('focus').onclick=()=>mode==='pan'&&focusId===selected&&!serviceView?setOrbit():setPan();$('services').onclick=showServices;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mode==='pan'){setOrbit();$('orbit').focus()}});
+// Optional entry points. No form data is passed between pages.
+const treeRoutes=new Map([['#tree','mabit'],['#tree/registry','registry'],['#tree/escape','escape']]);
+function applyTreeLink(){
+ if(!tree||!treeRoutes.has(location.hash))return false;
+ model='tree';
+ selected=treeRoutes.get(location.hash);
+ mode=selected==='registry'?'pan':'orbit';
+ focusId=selected;
+ serviceView=false;
+ tree.reset();
+ return true;
+}
+$('tree-pan').onclick=()=>{
+ setPan();
+ const target=container.querySelector('.field-link')||container.querySelector('[aria-pressed="true"]');
+ target?.focus();
+};
+window.addEventListener('hashchange',()=>{
+ if(applyTreeLink()){renderMap();updateInspector()}
+});
+applyTreeLink();
 $('interactive').hidden=false;renderMap();updateInspector();
 let lastMobile=mobile();
-new ResizeObserver(()=>{const now=mobile();if(now!==lastMobile){lastMobile=now;renderMap()}else drawConnections()}).observe(map);
+new ResizeObserver(()=>{const now=mobile();if(model==='tree'){lastMobile=now;tree.resize()}else if(now!==lastMobile){lastMobile=now;renderMap()}else drawConnections()}).observe(map);
 </script>
 </body>
 </html>
