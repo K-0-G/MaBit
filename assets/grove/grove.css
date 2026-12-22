@@ -1,0 +1,456 @@
+@font-face {
+  font-family: Cormorant;
+  src: url('./cormorant.woff') format('woff');
+  font-display: swap;
+}
+:root {
+  color-scheme: dark;
+  --gold: #efd59e;
+  --ivory: #fff7e6;
+  --ink: #050b12;
+  --serif: Cormorant, 'Times New Roman', serif;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body {
+  margin: 0;
+  background: var(--ink);
+  font: 16px/1.5 system-ui, sans-serif;
+  color: var(--ivory);
+}
+h1,h2,p { margin: 0 }
+button,a { font: inherit; color: inherit; touch-action: manipulation; -webkit-tap-highlight-color: transparent }
+button { padding: 0; border: none; background: none; cursor: pointer }
+a { text-underline-offset: 4px }
+:focus-visible { outline: 2px solid var(--ivory); outline-offset: 4px }
+svg {
+  width: 1.3em;
+  height: 1.3em;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  stroke-width: 1.65;
+  flex: none;
+}
+.symbols { position: absolute; width: 0; height: 0 }
+[data-tone=red] { --tone: #ff8878; --shade: #471716 }
+[data-tone=blue] { --tone: #81d7ff; --shade: #0c3151 }
+[data-tone=green] { --tone: #91f6b8; --shade: #103a2c }
+[data-tone=gold] { --tone: var(--gold); --shade: #392c1b }
+
+#grove {
+  --scene: min(100vw, 192svh);
+  --gap: max(48px, 6.4svh);
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  height: 100vh;
+  height: 100svh;
+  min-height: 570px;
+  background: var(--ink);
+}
+header {
+  position: absolute;
+  z-index: 3;
+  top: max(2.7svh, env(safe-area-inset-top));
+  left: max(3vw, env(safe-area-inset-left));
+  right: max(3vw, env(safe-area-inset-right));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+header > * { pointer-events: auto }
+.controls,.back,.round { display: flex; align-items: center; gap: 12px }
+.back {
+  min-height: 44px;
+  border-radius: 6px;
+  text-decoration: none;
+  font: 27px/1 var(--serif);
+  letter-spacing: .01em;
+  text-shadow: 0 2px 6px black;
+}
+.back svg { width: 23px; color: var(--gold) }
+.round {
+  height: 44px;
+  width: 44px;
+  justify-content: center;
+  border: 1px solid #f8e0ba59;
+  border-radius: 50%;
+  background: #050b137d;
+  transition: background .16s, border-color .16s;
+}
+.back:hover { color: var(--gold) }
+.round:is(:hover,:focus-visible) { background: #423827cc; border-color: var(--gold) }
+[aria-pressed=true] .off,[aria-pressed=true] .expand,[aria-pressed=false] .shrink { display: none }
+
+/* The painting and its controls share the artwork's exact coordinate system. */
+.landscape {
+  position: absolute;
+  width: var(--scene);
+  top: max(var(--gap), calc((100% - var(--scene) * .563) * .34));
+  left: 50%;
+  transform: translateX(-50%);
+  aspect-ratio: 1672 / 941;
+  user-select: none;
+}
+.painting {
+  display: block;
+  width: 100%;
+  height: 100%;
+  mask-image: linear-gradient(transparent, #000 8%, #000 77%, transparent 100%);
+}
+.landscape::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 36% 40% at 50% 88%, #02080ff5 5%, #02091099 51%, transparent 90%),
+    linear-gradient(transparent 60%, #01091255 87%, var(--ink));
+  pointer-events: none;
+}
+.spot {
+  position: absolute;
+  z-index: 1;
+  border-radius: 40%;
+}
+.spot[data-id=grove] { left: 34%; top: 62%; width: 32%; height: 23% }
+.spot[data-id=tree] { left: 27%; top: 3%; width: 46%; height: 58%; --x: 50%; --y: 92% }
+.spot[data-id=muninn] { left: 2%; top: 4%; width: 24%; height: 23%; --x: 87%; --y: 43% }
+.spot[data-id=huginn] { right: 2%; top: 4%; width: 24%; height: 23%; --x: 13%; --y: 43% }
+.spot[data-id=rafiki] { left: 0; top: 28%; width: 28%; height: 27%; --x: 96%; --y: 50% }
+.spot[data-id=wukong] { right: 0; top: 28%; width: 28%; height: 27%; --x: 4%; --y: 50% }
+.spot[data-id=freki] { left: 2%; top: 55%; width: 29%; height: 36%; --x: 64%; --y: 55% }
+.spot[data-id=geri] { right: 2%; top: 55%; width: 29%; height: 36%; --x: 36%; --y: 55% }
+.tag {
+  font-size: clamp(14px, calc(var(--scene) * .0113), 22px);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: .01em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .57em;
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  min-height: 2.46em;
+  padding: .47em 1em .47em .86em;
+  white-space: nowrap;
+  color: #fffbf5;
+  border: 1px solid color-mix(in srgb, var(--tone) 68%, transparent);
+  border-radius: 999px;
+  background: linear-gradient(118deg, color-mix(in srgb, var(--shade) 65%, #020912) 0%, #020911f0 75%);
+  box-shadow: 0 2px 12px #0008, inset 0 0 10px #ffffff06;
+  transform: translate(-50%, -50%);
+  transition: transform .18s, box-shadow .18s, opacity .18s;
+}
+.tag svg { width: 1.16em; height: 1.16em; color: var(--tone) }
+.spot[data-id=tree] .tag { font-size: clamp(15px, calc(var(--scene) * .012), 24px) }
+.no-labels .tag { opacity: 0; pointer-events: none }
+.spot:focus-visible { outline: none }
+.spot:focus-visible .tag { opacity: 1; outline: 2px solid white; outline-offset: 4px }
+.spot[data-id=grove]:focus-visible { outline: 2px dashed var(--gold) }
+.spot:is(:hover,:focus-visible,[aria-expanded=true]) .tag {
+  transform: translate(-50%, -50%) scale(1.055);
+  border-color: var(--tone);
+  background: var(--shade);
+  box-shadow: 0 0 24px color-mix(in srgb, var(--tone) 45%, transparent), 0 2px 10px #000a;
+}
+
+/* Keep the message in the reflection, away from faces. */
+.foreground {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: max(3.2svh, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: min(3.4svh, 2.5vw);
+  pointer-events: none;
+  z-index: 2;
+}
+.welcome { text-align: center; text-shadow: 0 2px 14px #02070f, 0 1px 4px #02070f }
+.kicker {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.05em;
+  font-size: clamp(11px, min(1vw, 1.58svh), 18px);
+  font-weight: 600;
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: .34em;
+}
+.kicker svg { width: 7.6em; height: 1em }
+.kicker svg:last-child { transform: scaleX(-1); margin-left: -.34em }
+h1 { font: normal clamp(66px, min(6.9vw, 11.5svh), 148px)/1.06 var(--serif); letter-spacing: -.035em }
+.welcome p {
+  margin: .62em auto 0;
+  font-size: clamp(14px, min(1.24vw, 2.03svh), 23px);
+  line-height: 1.45;
+  color: #f1ece1;
+  text-wrap: balance;
+}
+.portrait-row {
+  display: flex;
+  align-items: center;
+  gap: clamp(9px, 1.18vw, 28px);
+  pointer-events: auto;
+}
+.portrait {
+  --size: clamp(46px, min(4.5vw, 7.6svh), 94px);
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--size);
+  height: var(--size);
+  padding: 3px;
+  border: 1px solid color-mix(in srgb, var(--tone) 75%, transparent);
+  background: #040c14d9;
+  box-shadow: 0 2px 14px #0007;
+  border-radius: 50%;
+  transition: box-shadow .18s, transform .18s;
+}
+.portrait img, .avatar img { width: 100%; height: 100%; display: block; border-radius: 50% }
+.portrait[data-id=grove] {
+  width: calc(var(--size) * 1.14);
+  height: calc(var(--size) * 1.14);
+  margin-inline: .4em;
+  color: var(--gold);
+  background: linear-gradient(#242320, #0a0f14);
+}
+.portrait svg,.avatar svg { width: 85%; height: 85%; color: var(--tone) }
+.portrait span {
+  position: absolute;
+  bottom: 115%;
+  opacity: 0;
+  white-space: nowrap;
+  color: var(--ivory);
+  border: 1px solid var(--tone);
+  background: #07121ef7;
+  border-radius: .45em;
+  padding: 4px 10px;
+  font-size: 13px;
+  pointer-events: none;
+}
+.portrait:is(:hover,:focus-visible,[aria-expanded=true]) {
+  border-color: var(--tone);
+  transform: translateY(-4px);
+  box-shadow: 0 0 0 2px var(--tone), 0 0 19px color-mix(in srgb, var(--tone) 43%, transparent);
+}
+.portrait:is(:hover,:focus-visible) span { opacity: 1 }
+@media (min-aspect-ratio: 6/5) and (min-width: 861px) {
+  .chat:not([hidden]) ~ .portrait-row span { display: none }
+}
+.chat {
+  pointer-events: auto;
+  position: relative;
+  width: min(49vw, 90svh, 810px);
+  border-radius: 21px;
+  padding: clamp(15px, 1.5vw, 28px);
+  background: linear-gradient(113deg, color-mix(in srgb, var(--shade) 44%, #040c15) 0%, #050f19f7 60%);
+  box-shadow: 0 16px 55px #02050bb0, inset 0 1px 40px #ffffff04;
+  border: 1px solid color-mix(in srgb, var(--tone) 56%, transparent);
+}
+#message { display: flex; gap: clamp(12px, 1.4vw, 26px); align-items: flex-start }
+.avatar {
+  display: grid;
+  place-items: center;
+  width: clamp(62px, 6vw, 105px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid var(--tone);
+  background: var(--ink);
+  flex: none;
+}
+.words { align-self: center }
+.words h2 {
+  display: flex;
+  align-items: baseline;
+  gap: .6em;
+  flex-wrap: wrap;
+  font: normal clamp(26px, 2.3vw, 39px)/1.08 var(--serif);
+  color: var(--tone);
+  padding-right: 30px;
+  margin-bottom: .28em;
+}
+.words span { font: 500 clamp(11px, .91vw, 15px)/1.25 system-ui, sans-serif; color: #d1d6dc }
+.words p { font-size: clamp(15px, 1.16vw, 20px); line-height: 1.5; color: #faf5ea }
+.words a { color: var(--tone); white-space: nowrap }
+.words a svg { height: .83em; width: .83em; vertical-align: -.03em }
+.words a:hover { color: white }
+#close { position: absolute; right: 6px; top: 6px; border-color: transparent; background: none }
+#close:is(:hover,:focus-visible) { background: #ffffff1a }
+.no-script { margin: 2em auto; text-align: center }
+@media (max-width: 1050px), (max-aspect-ratio: 13/10) {
+  .chat { width: min(64vw, 710px) }
+  .spot[data-id=freki] { --x: 44% }
+  .spot[data-id=geri] { --x: 56% }
+}
+@media (max-height: 650px) and (min-aspect-ratio: 13/10) {
+  #grove { --gap: 32px }
+  .foreground { gap: 14px; bottom: 16px }
+  .welcome p { margin-top: 4px }
+  .chat { padding: 13px; width: min(58vw, 670px) }
+  .avatar { width: 55px }
+  .words h2 { font-size: 24px }
+  .words p { font-size: 14px; line-height: 1.4 }
+  .words a { font-size: 14px }
+  .spot[data-id=freki] { --x: 51% }
+  .spot[data-id=geri] { --x: 49% }
+}
+
+/* A little more space between the tree's name and the message on wide screens. */
+@media (min-aspect-ratio: 8/5) {
+  #grove { --scene: min(100vw, 178svh); --gap: 4.3svh }
+  header { top: max(1.8svh, env(safe-area-inset-top)) }
+  .foreground { gap: 2.2svh; bottom: max(2.6svh, env(safe-area-inset-bottom)) }
+  .chat { width: min(45vw, 80svh, 810px); padding: clamp(12px, 1.9svh, 24px) }
+  .avatar { width: min(5.7vw, 9.4svh, 104px) }
+  .words h2 { font-size: clamp(24px, 3.9svh, 40px) }
+  .words p { font-size: clamp(14px, 2.04svh, 20px); line-height: 1.42 }
+  .words h2 span { font-size: clamp(11px, 1.6svh, 15px) }
+  .spot[data-id=freki] { --x: 55% }
+  .spot[data-id=geri] { --x: 45% }
+}
+@media (min-aspect-ratio: 178/100) {
+  #grove { background: radial-gradient(ellipse at 8% 45%, #361521, transparent 55%), radial-gradient(ellipse at 92% 45%, #0b2545, transparent 53%), var(--ink) }
+  .landscape { mask-image: linear-gradient(90deg,transparent,black 7%,black 93%,transparent) }
+  .portrait-row { gap: min(1.18vw, 2.3svh) }
+}
+
+/* Stack the scene and controls on narrow displays. */
+@media (max-aspect-ratio: 6/5), (max-width: 860px) and (min-height: 540px) {
+  #grove {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: 100svh;
+    background: radial-gradient(ellipse at 50% 45%, #0e202c, var(--ink) 76%);
+  }
+  header { position: relative; inset: auto; margin: max(12px,env(safe-area-inset-top)) 5vw 0 }
+  .landscape {
+    position: relative;
+    transform: none;
+    top: auto;
+    left: auto;
+    width: 100%;
+    margin: 0 auto;
+  }
+  .landscape::after { display: none }
+  .foreground {
+    position: relative;
+    bottom: auto;
+    margin: -6vw auto 0;
+    flex: 1;
+    justify-content: center;
+    gap: clamp(17px, 3.2svh, 36px);
+    width: 100%;
+    padding-bottom: max(30px, env(safe-area-inset-bottom));
+  }
+  .welcome p { max-width: 86vw; font-size: clamp(15px,2.1vw,19px) }
+  h1 { font-size: clamp(58px, 10vw, 96px) }
+  .chat { width: min(93%, 690px); padding: 19px }
+  .portrait-row { gap: 3vw }
+  .portrait { --size: min(9.4vw, 86px) }
+  .portrait span {
+    position: absolute;
+    top: 109%;
+    bottom: auto;
+    opacity: 1;
+    background: none;
+    border: none;
+    padding: 0;
+    font-size: clamp(12px, 1.8vw, 17px);
+  }
+  .portrait[data-id=grove] span { top: 103% }
+  .portrait-row { padding-bottom: 22px }
+  .spot[data-id=tree] .tag { font-size: clamp(12px, 1.88vw, 15px) }
+  .tag { font-size: clamp(12px, 1.71vw, 14px) }
+  .spot[data-id=muninn] { --x: 98% }
+  .spot[data-id=huginn] { --x: 2% }
+}
+@media (max-width: 650px) and (min-height: 540px), (max-width: 650px) and (max-aspect-ratio: 6/5), (max-aspect-ratio: 7/10) {
+  #labels { display: none }
+  .landscape { margin-top: 10px }
+  .spot:not([data-id=tree]) .tag { display: none }
+  .spot:focus-visible { outline: 2px solid var(--ivory); outline-offset: -1px }
+  .spot[data-id=tree] .tag { --y: 102%; font-size: clamp(12px,2.9vw,15px); padding-inline: .55em; gap: .36em; opacity: 1; pointer-events: auto }
+  .foreground { margin-top: -3.5vw; padding-bottom: max(18px, env(safe-area-inset-bottom)) }
+  .welcome p { max-width: min(22em,84vw) }
+  .portrait-row {
+    display: grid;
+    grid-template-columns: repeat(3,1fr);
+    gap: clamp(12px, 2.3svh, 26px) 0;
+    justify-items: center;
+    padding-bottom: 0;
+    width: min(92%, 470px);
+  }
+  .portrait {
+    --size: clamp(54px, min(18vw,9svh), 92px);
+    width: var(--size);
+    height: var(--size);
+    margin-bottom: 23px;
+  }
+  .portrait span { font-size: clamp(14px, 3.4vw, 16px); top: calc(100% + 4px) }
+  .portrait[data-id=grove] {
+    grid-row: 3;
+    grid-column: 1/-1;
+    display: flex;
+    align-items: center;
+    gap: .6em;
+    height: 44px;
+    border-radius: 24px;
+    width: auto;
+    padding-inline: 17px;
+    margin: 0;
+    border-color: #efd59e70;
+  }
+  .portrait[data-id=grove] span { position: static; color: var(--gold) }
+  .portrait[data-id=grove] span::before { content: 'About ' }
+  .portrait[data-id=grove] svg { width: 25px; height: 25px }
+  .portrait[data-id=huginn] { grid-area: 2 / 1 }
+  .portrait[data-id=wukong] { grid-area: 2 / 2 }
+  .portrait[data-id=geri] { grid-area: 2 / 3 }
+  .chat { border-radius: 16px; padding: 14px }
+  #message { display: block }
+  .avatar { width: 48px; float: left; margin-right: 12px }
+  .words h2 { display: block; padding-right: 28px; min-height: 48px; font-size: 24px; margin-bottom: 10px }
+  .words span { display: block; font-size: 12px; margin-top: 3px }
+  .words p { font-size: 15px; line-height: 1.43; clear: both }
+}
+@media (max-height: 539px) and (min-aspect-ratio: 6/5) {
+  #grove { --scene: min(100vw, max(176svh, 554px)); --gap: 18px; min-height: 350px }
+  .portrait-row { display: none }
+  .back { font-size: 22px; min-height: 38px; gap: 6px }
+  header { top: 4px; left: max(10px, env(safe-area-inset-left)); right: max(10px, env(safe-area-inset-right)) }
+  .controls { gap: 6px }
+  .round { width: 39px; height: 39px; font-size: 14px }
+  .tag,.spot[data-id=tree] .tag { font-size: 12px; min-height: 28px; padding: .3em .7em }
+  .spot[data-id=muninn] { --x: 98% }
+  .spot[data-id=huginn] { --x: 2% }
+  .spot[data-id=freki] { --x: 36% }
+  .spot[data-id=geri] { --x: 64% }
+  .foreground { bottom: 2.4svh }
+  .welcome p { font-size: 13px; margin-top: 1px; max-width: 42vw }
+  h1 { font-size: clamp(40px, 12svh, 64px) }
+  .kicker { font-size: 10px }
+  .chat { width: min(55vw, 110svh); padding: 9px 12px; border-radius: 14px }
+  #message { gap: 9px }
+  .avatar { width: 43px }
+  .words h2 { font-size: 21px; gap: 4px 10px; margin-bottom: .18em }
+  .words h2 span { font-size: 11px }
+  .words p,.words a { font-size: 13px; line-height: 1.35 }
+  #close { top: 0; right: 0 }
+}
+@media (max-height: 360px) and (orientation: landscape) {
+  .words h2 span { display: none }
+  .chat { width: min(59vw, 117svh) }
+  .spot[data-id=tree] .tag { --y: 88% }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important }
+}

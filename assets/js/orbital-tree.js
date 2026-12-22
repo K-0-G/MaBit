@@ -68,7 +68,8 @@ window.createOrbitalTree = function createOrbitalTree({map, container, svg, node
   function drawOverview() {
     // Keep the far branch below the root label and leave room for the front leaves.
     const cy = height * (0.47 - 0.065 * tilt);
-    const rx = Math.min(width * 0.39, 470) * (1 - 0.1 * tilt);
+    // With six branches, the outer two sit at the full radius. Reserve half a node on both edges.
+    const rx = Math.min(width * 0.375, 470) * (1 - 0.1 * tilt);
     const ry = height * (0.155 + 0.117 * tilt);
     const top = place(root, width / 2, height * (0.11 + 0.295 * tilt));
     const points = new Map([[root, top]]);
