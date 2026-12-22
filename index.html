@@ -55,15 +55,21 @@
 .map[data-model=atomic] .node[data-id=mabit]:not(.centred){--size:43px}
 @media(max-width:780px){.workspace{--map-height:650px}.inspector{height:280px}.related ul{grid-template-columns:1fr}.map .node.centred{--size:83px}}
 @media(max-width:560px){.workspace{--map-height:690px}.inspector{grid-template-columns:1fr;grid-template-rows:210px 160px auto;height:420px;padding:0 10px 10px;gap:8px}.related ul{grid-template-columns:repeat(2,minmax(0,1fr))}.map .node.centred{--size:74px}.map .node[data-id=mabit]:not(.centred){--size:49px}.map[data-model=atomic] .node.centred{--size:72px}.map[data-model=atomic] .node:not(.centred){--size:39px}.map[data-model=atomic] .node[data-id=mabit]:not(.centred){--size:39px}.detail-card{padding:10px 12px}.related button{font-size:11px}.hint{font-size:10px}}
-/* Six direct destinations share two equal rows on medium screens. */
+/* The Grove is also reachable before loading the interactive map. */
+.masthead nav{display:flex;align-items:center;gap:clamp(12px,2.2vw,32px)}
+.masthead .grove-link{color:var(--kara)}
+@media(max-width:490px){.masthead .brand small{display:none}.masthead nav{font-size:14px}}
+@media(max-width:355px){.masthead nav span{display:none}.masthead{gap:8px}}
 @media(min-width:1041px){.destinations{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(min-width:1200px){.destinations{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(min-width:1280px){.destinations{grid-template-columns:repeat(7,minmax(0,1fr))}}
 </style>
 <link rel="stylesheet" href="./assets/css/orbital-tree.css">
 </head>
 <body>
 <a class="skip" href="#directory">Skip to destinations</a>
-<header class="masthead shell"><a class="brand" href="./index.html">Má Bit <small>KÁRA / KÖG</small></a><a class="registry-link" href="./registration.html">Registry <span aria-hidden="true">↗</span></a></header>
+<header class="masthead shell"><a class="brand" href="./index.html">Má Bit <small>KÁRA / KÖG</small></a><nav aria-label="Quick links">
+<a class="registry-link grove-link" href="./KaraKOGrove.html">The Grove <span aria-hidden="true">↗</span></a>
+<a class="registry-link" href="./registration.html">Registry <span aria-hidden="true">↗</span></a></nav></header>
 <main class="shell">
 <section class="intro"><div><p class="eyebrow">The KáraKÖG constellation</p><h1>Everything begins<br>with a connection.</h1></div><p class="lede">Follow a branch from Má Bit. Use Örbit to look around, Pan to see connections and Traverse to open a page. You can also use the <a href="#directory">destination directory</a>.</p></section>
 <div id="interactive" hidden>
@@ -97,6 +103,7 @@
 <a class="destination" style="--accent:var(--violet)" href="./game/index.html"><span class="mono">04 / Local co-op</span><strong>Awakening ↗</strong><small>Two probes, one shared world.</small></a>
 <a class="destination" style="--accent:var(--kara)" href="./wildling.html"><span class="mono">05 / Dev journal</span><strong>WILDLING ↗</strong><small>Ecology and survival game design.</small></a>
 <a class="destination" style="--accent:#70efcf" href="./EscapeTheLab.html"><span class="mono">06 / Arcade</span><strong>Escape the Lab ↗</strong><small>Guide Ratatoskr from lab to canopy.</small></a>
+<a class="destination" style="--accent:var(--kara)" href="./KaraKOGrove.html"><span class="mono">07 / Guardians</span><strong>The Grove ↗</strong><small>Meet the six guardians of the Raven Tree.</small></a>
 </div></section>
 <details class="story"><summary>From Ciarán · The first step on the journey</summary>
 <h2>The First Step; on the Journey of a Thousand...</h2>
@@ -127,6 +134,7 @@ const nodes = {
  orbit:{name:'Örbit',symbol:'Ö',caption:'Space research',kind:'Má Bit / research',state:'RESEARCH SIMULATION',tint:'#f2b4a6',shade:'#a45d58',href:'./orbit.html',desc:'Explore a speculative Earth–Moon–Mars civilisation model, its assumptions and uncertainties. An educational thought experiment, not a mission prediction.'},
  awakening:{name:'Awakening',symbol:'0·1',caption:'Local co-op',kind:'Má Bit / playable world',state:'PLAYABLE PROTOTYPE',tint:'#d4c5ff',shade:'#65549e',href:'./game/index.html',desc:'Control KÖG Zero and KÖG One using WASD and the arrow keys. Restore a shared node and discover Örbit, Pan and Traverse within a single world.'},
  escape:{name:'Escape the Lab',symbol:'E',caption:'Ratatoskr',kind:'Má Bit / arcade',state:'PLAYABLE PROTOTYPE',tint:'#70efcf',shade:'#18756e',href:'./EscapeTheLab.html',desc:'Help Ratatoskr carry Zero’s drive through the lab and into the canopy. Dodge forklifts, ride floating plastic and reconnect the two relays. Play solo with a keyboard or touch controls.'},
+ grove:{name:'The Grove',symbol:'G',caption:'Guardians',kind:'Má Bit / meeting place',state:'KÁRAKÖG',tint:'#91f6b8',shade:'#267856',href:'./KaraKOGrove.html',desc:'Visit the Raven Tree on a Highland loch. Choose a raven, a wolf or a monkey to meet one of the six guardians.'},
  wildling:{name:'WILDLING',symbol:'W',caption:'Game lab',kind:'KÖG / tertiary neuron',state:'DEVELOPMENT JOURNAL',tint:'#a8edc2',shade:'#3d806b',href:'./wildling.html',desc:'Follow the development of a robot survival-crafting game about rediscovering knowledge, engineering with care and helping woodland wildlife survive winter. This is a journal, not a playable release.'}
 };
 const concepts=[
@@ -138,14 +146,14 @@ const concepts=[
  ['support','Human Support','Potential human help for registration, recovery and challenging mistakes.']
 ];
 concepts.forEach(([id,name,desc],i)=>nodes[id]={name,symbol:String(i+1).padStart(2,'0'),caption:'Proposed',kind:'KÖG / service moon',state:'CONCEPT ONLY',tint:'#a6c7ff',shade:'#3e6192',desc:desc+' This service is not live.',service:true});
-const edges=[['mabit','kara'],['mabit','kog'],['mabit','orbit'],['mabit','awakening'],['mabit','escape'],['awakening','escape',true],['kara','registry'],['kara','village'],['kog','wildling'],['kara','kog',true],['registry','kog',true],['kara','wildling',true],...concepts.map(([id])=>['kog',id,true])];
-const overview=['mabit','kara','kog','registry','village','orbit','awakening','wildling','escape'];
+const edges=[['mabit','kara'],['mabit','kog'],['mabit','orbit'],['mabit','awakening'],['mabit','escape'],['mabit','grove'],['awakening','escape',true],['kara','registry'],['kara','village'],['kog','wildling'],['kara','kog',true],['registry','kog',true],['kara','wildling',true],...concepts.map(([id])=>['kog',id,true])];
+const overview=['mabit','kara','kog','registry','village','orbit','awakening','wildling','escape','grove'];
 // Models are layout policies over the same node and edge registry.
 const models={
  tree:{name:'Tree',note:'Root · branches · destinations'},
- solar:{name:'Solar',note:'Sun · planets · moons',wide:{mabit:[50,43],kara:[23,32],kog:[77,32],registry:[10,55],village:[30,67],orbit:[50,13],awakening:[50,80],wildling:[88,59],escape:[70,75]},narrow:{mabit:[50,34],kara:[20,49],kog:[80,49],registry:[18,67],village:[18,83],orbit:[50,14],awakening:[50,84],wildling:[82,68],escape:[82,84]}},
- neural:{name:'Neural',note:'Brain · neurons · synapses',wide:{mabit:[50,44],kara:[28,25],kog:[72,25],registry:[12,48],village:[28,76],orbit:[51,13],awakening:[53,79],wildling:[86,65],escape:[70,79]},narrow:{mabit:[50,43],kara:[20,28],kog:[80,28],registry:[18,49],village:[18,75],orbit:[50,13],awakening:[50,84],wildling:[81,68],escape:[82,84]}},
- atomic:{name:'Atomic',note:'Nucleus · electron shells',wide:{mabit:[50,45],kara:[31,32],kog:[69,58],registry:[12,45],village:[30,77],orbit:[50,13],awakening:[50,80],wildling:[88,45],escape:[70,78]},narrow:{mabit:[50,45],kara:[25,31],kog:[75,59],registry:[17,49],village:[18,76],orbit:[50,13],awakening:[50,83],wildling:[83,37],escape:[82,80]}}
+ solar:{name:'Solar',note:'Sun · planets · moons',wide:{mabit:[50,43],kara:[23,32],kog:[77,32],registry:[10,55],village:[30,67],orbit:[50,13],awakening:[50,80],wildling:[88,59],escape:[70,75],grove:[11,78]},narrow:{mabit:[50,34],kara:[20,49],kog:[80,49],registry:[18,67],village:[18,83],orbit:[50,14],awakening:[50,84],wildling:[82,68],escape:[82,84],grove:[18,25]}},
+ neural:{name:'Neural',note:'Brain · neurons · synapses',wide:{mabit:[50,44],kara:[28,25],kog:[72,25],registry:[12,48],village:[28,76],orbit:[51,13],awakening:[53,79],wildling:[86,65],escape:[70,79],grove:[11,76]},narrow:{mabit:[50,43],kara:[20,28],kog:[80,28],registry:[18,49],village:[18,75],orbit:[50,13],awakening:[50,84],wildling:[81,68],escape:[82,84],grove:[82,48]}},
+ atomic:{name:'Atomic',note:'Nucleus · electron shells',wide:{mabit:[50,45],kara:[31,32],kog:[69,58],registry:[12,45],village:[30,77],orbit:[50,13],awakening:[50,80],wildling:[88,45],escape:[70,78],grove:[11,23]},narrow:{mabit:[50,45],kara:[25,31],kog:[75,59],registry:[17,49],village:[18,76],orbit:[50,13],awakening:[50,83],wildling:[83,37],escape:[82,80],grove:[82,17]}}
 };
 const $=id=>document.getElementById(id), map=$('map'), container=$('nodes'), svg=$('connections');
 let selected='mabit', mode='orbit', focusId='mabit', serviceView=false, positions={}, timer=null, holdFired=false;
@@ -273,7 +281,7 @@ document.querySelectorAll('button[data-model]').forEach(b=>b.onclick=()=>{if(mod
 $('orbit').onclick=setOrbit;$('pan').onclick=setPan;$('focus').onclick=()=>mode==='pan'&&focusId===selected&&!serviceView?setOrbit():setPan();$('services').onclick=showServices;
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mode==='pan'){setOrbit();$('orbit').focus()}});
 // Optional entry points. No form data is passed between pages.
-const treeRoutes=new Map([['#tree','mabit'],['#tree/registry','registry'],['#tree/escape','escape']]);
+const treeRoutes=new Map([['#tree','mabit'],['#tree/registry','registry'],['#tree/escape','escape'],['#tree/grove','grove']]);
 function applyTreeLink(){
  if(!tree||!treeRoutes.has(location.hash))return false;
  model='tree';
